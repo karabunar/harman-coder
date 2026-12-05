@@ -1,0 +1,16 @@
+{
+ "M2": {
+  "effective_seed": 161090,
+  "search_log": "results/evo_log.csv",
+  "sigma0": 0.25,
+  "popsize": 8,
+  "generations": 10
+ },
+ "M2n": {
+  "effective_seed": 297898,
+  "search_log": "results/evo_log_n.csv",
+  "sigma0": 0.25,
+  "popsize": 8,
+  "generations": 10
+ }
+}

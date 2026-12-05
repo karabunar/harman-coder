@@ -1,0 +1,165 @@
+task_id,status,detail
+HumanEval/0,assertion_failure,AssertionError
+HumanEval/1,assertion_failure,AssertionError
+HumanEval/2,passed,
+HumanEval/3,passed,
+HumanEval/4,passed,
+HumanEval/5,assertion_failure,AssertionError
+HumanEval/6,assertion_failure,AssertionError
+HumanEval/7,passed,
+HumanEval/8,passed,
+HumanEval/9,passed,
+HumanEval/10,assertion_failure,AssertionError: plus mismatch
+HumanEval/11,passed,
+HumanEval/12,passed,
+HumanEval/13,passed,
+HumanEval/14,assertion_failure,AssertionError
+HumanEval/15,passed,
+HumanEval/16,assertion_failure,AssertionError
+HumanEval/17,passed,
+HumanEval/18,assertion_failure,AssertionError
+HumanEval/19,assertion_failure,AssertionError
+HumanEval/20,assertion_failure,AssertionError
+HumanEval/21,assertion_failure,AssertionError: plus mismatch
+HumanEval/22,assertion_failure,AssertionError: plus mismatch
+HumanEval/23,passed,
+HumanEval/24,assertion_failure,AssertionError
+HumanEval/25,timeout,timeout
+HumanEval/26,assertion_failure,AssertionError
+HumanEval/27,passed,
+HumanEval/28,passed,
+HumanEval/29,passed,
+HumanEval/30,passed,
+HumanEval/31,passed,
+HumanEval/32,name_error,NameError: name 'nokta' is not defined
+HumanEval/33,assertion_failure,AssertionError
+HumanEval/34,assertion_failure,AssertionError: plus mismatch
+HumanEval/35,passed,
+HumanEval/36,assertion_failure,AssertionError
+HumanEval/37,assertion_failure,AssertionError
+HumanEval/38,runtime_error,RecursionError: maximum recursion depth exceeded
+HumanEval/39,assertion_failure,AssertionError
+HumanEval/40,assertion_failure,AssertionError
+HumanEval/41,assertion_failure,AssertionError
+HumanEval/42,passed,
+HumanEval/43,assertion_failure,AssertionError
+HumanEval/44,runtime_error,"ValueError: taban 2, 8, 10 veya 16 olmayan bir sayi girdiniz."
+HumanEval/45,passed,
+HumanEval/46,timeout,timeout
+HumanEval/47,passed,
+HumanEval/48,passed,
+HumanEval/49,passed,
+HumanEval/50,passed,
+HumanEval/51,assertion_failure,AssertionError
+HumanEval/52,passed,
+HumanEval/53,passed,
+HumanEval/54,passed,
+HumanEval/55,timeout,timeout
+HumanEval/56,assertion_failure,AssertionError
+HumanEval/57,assertion_failure,AssertionError
+HumanEval/58,assertion_failure,AssertionError: plus mismatch
+HumanEval/59,assertion_failure,AssertionError
+HumanEval/60,passed,
+HumanEval/61,passed,
+HumanEval/62,passed,
+HumanEval/63,timeout,timeout
+HumanEval/64,assertion_failure,AssertionError: Test 2
+HumanEval/65,passed,
+HumanEval/66,passed,
+HumanEval/67,assertion_failure,AssertionError
+HumanEval/68,assertion_failure,AssertionError: Error
+HumanEval/69,assertion_failure,AssertionError
+HumanEval/70,assertion_failure,AssertionError
+HumanEval/71,assertion_failure,AssertionError
+HumanEval/72,passed,
+HumanEval/73,passed,
+HumanEval/74,assertion_failure,AssertionError
+HumanEval/75,assertion_failure,AssertionError
+HumanEval/76,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/77,assertion_failure,AssertionError: Fourth test error: False
+HumanEval/78,syntax_error,"SyntaxError: '[' was never closed (<unknown>, line 18)"
+HumanEval/79,assertion_failure,AssertionError
+HumanEval/80,passed,
+HumanEval/81,passed,
+HumanEval/82,passed,
+HumanEval/83,assertion_failure,AssertionError
+HumanEval/84,assertion_failure,AssertionError: Error
+HumanEval/85,assertion_failure,AssertionError
+HumanEval/86,assertion_failure,AssertionError
+HumanEval/87,assertion_failure,AssertionError
+HumanEval/88,assertion_failure,AssertionError: Error
+HumanEval/89,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/90,assertion_failure,AssertionError
+HumanEval/91,assertion_failure,AssertionError: Test 2
+HumanEval/92,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/93,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/94,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/95,runtime_error,AttributeError: 'int' object has no attribute 'islower'
+HumanEval/96,assertion_failure,AssertionError
+HumanEval/97,assertion_failure,AssertionError: First test error: 60976
+HumanEval/98,assertion_failure,AssertionError
+HumanEval/99,assertion_failure,AssertionError: Test 2
+HumanEval/100,assertion_failure,AssertionError: Test 3
+HumanEval/101,assertion_failure,AssertionError
+HumanEval/102,passed,
+HumanEval/103,assertion_failure,AssertionError
+HumanEval/104,assertion_failure,AssertionError
+HumanEval/105,assertion_failure,AssertionError: Error
+HumanEval/106,assertion_failure,AssertionError
+HumanEval/107,assertion_failure,AssertionError
+HumanEval/108,assertion_failure,AssertionError
+HumanEval/109,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/110,assertion_failure,AssertionError
+HumanEval/111,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/112,assertion_failure,AssertionError
+HumanEval/113,assertion_failure,AssertionError: Test 1
+HumanEval/114,syntax_error,"SyntaxError: '(' was never closed (<unknown>, line 23)"
+HumanEval/115,runtime_error,AttributeError: 'list' object has no attribute 'T'
+HumanEval/116,assertion_failure,AssertionError
+HumanEval/117,assertion_failure,"AssertionError: First test error: ['Mary', 'lamb']"
+HumanEval/118,assertion_failure,AssertionError
+HumanEval/119,assertion_failure,AssertionError
+HumanEval/120,assertion_failure,AssertionError
+HumanEval/121,assertion_failure,AssertionError
+HumanEval/122,assertion_failure,AssertionError
+HumanEval/123,assertion_failure,AssertionError
+HumanEval/124,assertion_failure,AssertionError: plus mismatch
+HumanEval/125,assertion_failure,AssertionError
+HumanEval/126,assertion_failure,AssertionError: This prints if this assert fails 5 (good for debugging!)
+HumanEval/127,assertion_failure,AssertionError
+HumanEval/128,assertion_failure,AssertionError
+HumanEval/129,syntax_error,"IndentationError: expected an indented block after 'if' statement on line 81 (<unknown>, line 85)"
+HumanEval/130,syntax_error,"SyntaxError: '[' was never closed (<unknown>, line 27)"
+HumanEval/131,assertion_failure,AssertionError
+HumanEval/132,assertion_failure,AssertionError
+HumanEval/133,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/134,assertion_failure,AssertionError
+HumanEval/135,assertion_failure,AssertionError
+HumanEval/136,passed,
+HumanEval/137,runtime_error,TypeError: '>' not supported between instances of 'int' and 'str'
+HumanEval/138,assertion_failure,AssertionError
+HumanEval/139,assertion_failure,AssertionError: Test 4
+HumanEval/140,assertion_failure,AssertionError: This prints if this assert fails 4 (good for debugging!)
+HumanEval/141,assertion_failure,AssertionError
+HumanEval/142,passed,
+HumanEval/143,assertion_failure,AssertionError
+HumanEval/144,assertion_failure,AssertionError: test1
+HumanEval/145,assertion_failure,AssertionError
+HumanEval/146,assertion_failure,AssertionError
+HumanEval/147,assertion_failure,AssertionError
+HumanEval/148,passed,
+HumanEval/149,syntax_error,"SyntaxError: expected 'else' after 'if' expression (<unknown>, line 24)"
+HumanEval/150,passed,
+HumanEval/151,assertion_failure,AssertionError: This prints if this assert fails 2 (good for debugging!)
+HumanEval/152,passed,
+HumanEval/153,assertion_failure,AssertionError
+HumanEval/154,assertion_failure,AssertionError: test #0
+HumanEval/155,timeout,timeout
+HumanEval/156,passed,
+HumanEval/157,passed,
+HumanEval/158,assertion_failure,AssertionError: t2
+HumanEval/159,assertion_failure,AssertionError: Error
+HumanEval/160,assertion_failure,AssertionError
+HumanEval/161,assertion_failure,AssertionError
+HumanEval/162,name_error,NameError: name 'hashlib' is not defined. Did you forget to import 'hashlib'?
+HumanEval/163,assertion_failure,AssertionError: Test 1

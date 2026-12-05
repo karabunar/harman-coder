@@ -1,0 +1,10 @@
+.venv/
+.hf_cache/
+merged_models/
+__pycache__/
+*.pyc
+results/*.pkl
+.pytest_cache/
+hf_release/
+outcmaes/
+*_Proposal_*.pdf

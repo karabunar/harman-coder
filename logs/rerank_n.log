@@ -1,0 +1,8 @@
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.71it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.77it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 13378.96it/s]
+{'gen': 9, 'idx': 2, 'search_fitness': 48.9823067407555, 'fresh_fitness': 44.27617532057627, 'fresh_pass1': 55.0, 'fresh_chrf': 29.44043830144068, 'fresh_ser': 2.5, 'w': [0.56786, 0.0298, 0.33611, 0.525, 0.22233, 0.41272]}
+{'gen': 7, 'idx': 3, 'search_fitness': 48.40762236668274, 'fresh_fitness': 39.70414808847494, 'fresh_pass1': 47.5, 'fresh_chrf': 29.260370221187337, 'fresh_ser': 2.5, 'w': [0.44262, 0.05574, 0.54037, 0.45067, 0.17185, 0.47924]}
+{'gen': 9, 'idx': 4, 'search_fitness': 48.163337404260325, 'fresh_fitness': 43.09595437510528, 'fresh_pass1': 52.5, 'fresh_chrf': 28.989885937763198, 'fresh_ser': 0.0, 'w': [0.53694, 0.05969, 0.72454, 0.49214, 0.04335, 0.42981]}
+champion: [0.56786, 0.0298, 0.33611, 0.525, 0.22233, 0.41272] 44.27617532057627

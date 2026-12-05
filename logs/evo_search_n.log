@@ -1,0 +1,96 @@
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.66it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.71it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 60241.35it/s]
+uniform(0.5) val: 41.885763375470766 {'pass1_val': 50.0, 'chrf_val': 29.714408438676916, 'ser_val': 0.0, 'merge_s': 1.4517924785614014, 'eval_s': 52.52331495285034, 'tok_s': 121.6160979934822}
+gen 1 cand 0: F=39.82 pass1=46.0 chrF=30.5 SER=0.0
+gen 1 cand 1: F=38.74 pass1=46.0 chrF=28.8 SER=2.0
+gen 1 cand 2: F=40.68 pass1=48.0 chrF=29.7 SER=0.0
+gen 1 cand 3: F=44.35 pass1=52.0 chrF=32.9 SER=0.0
+gen 1 cand 4: F=43.21 pass1=52.0 chrF=30.0 SER=0.0
+gen 1 cand 5: F=37.88 pass1=46.0 chrF=27.7 SER=4.0
+gen 1 cand 6: F=40.87 pass1=48.0 chrF=30.2 SER=0.0
+gen 1 cand 7: F=42.52 pass1=50.0 chrF=31.3 SER=0.0
+== gen 1 done in 532s  best-so-far F=44.35  peak VRAM=10049MB
+gen 2 cand 0: F=41.10 pass1=46.0 chrF=34.7 SER=2.0
+gen 2 cand 1: F=43.00 pass1=50.0 chrF=32.5 SER=0.0
+gen 2 cand 2: F=41.66 pass1=50.0 chrF=29.1 SER=0.0
+gen 2 cand 3: F=37.68 pass1=44.0 chrF=29.2 SER=2.0
+gen 2 cand 4: F=42.57 pass1=52.0 chrF=28.4 SER=0.0
+gen 2 cand 5: F=41.17 pass1=48.0 chrF=31.9 SER=2.0
+gen 2 cand 6: F=41.59 pass1=50.0 chrF=30.0 SER=2.0
+gen 2 cand 7: F=38.49 pass1=42.0 chrF=34.2 SER=2.0
+== gen 2 done in 549s  best-so-far F=44.35  peak VRAM=10049MB
+gen 3 cand 0: F=43.94 pass1=52.0 chrF=31.9 SER=0.0
+gen 3 cand 1: F=45.03 pass1=56.0 chrF=28.6 SER=0.0
+gen 3 cand 2: F=41.04 pass1=46.0 chrF=33.6 SER=0.0
+gen 3 cand 3: F=41.94 pass1=50.0 chrF=29.8 SER=0.0
+gen 3 cand 4: F=40.80 pass1=48.0 chrF=30.0 SER=0.0
+gen 3 cand 5: F=43.15 pass1=52.0 chrF=30.9 SER=2.0
+gen 3 cand 6: F=42.19 pass1=50.0 chrF=30.5 SER=0.0
+gen 3 cand 7: F=41.62 pass1=50.0 chrF=29.1 SER=0.0
+== gen 3 done in 512s  best-so-far F=45.03  peak VRAM=10049MB
+gen 4 cand 0: F=39.02 pass1=42.0 chrF=34.6 SER=0.0
+gen 4 cand 1: F=41.68 pass1=50.0 chrF=29.2 SER=0.0
+gen 4 cand 2: F=40.63 pass1=46.0 chrF=34.6 SER=4.0
+gen 4 cand 3: F=42.11 pass1=50.0 chrF=30.3 SER=0.0
+gen 4 cand 4: F=43.75 pass1=54.0 chrF=29.4 SER=2.0
+gen 4 cand 5: F=46.27 pass1=56.0 chrF=31.7 SER=0.0
+gen 4 cand 6: F=40.77 pass1=48.0 chrF=29.9 SER=0.0
+gen 4 cand 7: F=42.70 pass1=50.0 chrF=31.7 SER=0.0
+== gen 4 done in 529s  best-so-far F=46.27  peak VRAM=10049MB
+gen 5 cand 0: F=41.34 pass1=50.0 chrF=30.3 SER=4.0
+gen 5 cand 1: F=40.66 pass1=48.0 chrF=29.6 SER=0.0
+gen 5 cand 2: F=41.52 pass1=48.0 chrF=31.8 SER=0.0
+gen 5 cand 3: F=44.52 pass1=54.0 chrF=31.3 SER=2.0
+gen 5 cand 4: F=47.27 pass1=56.0 chrF=36.2 SER=4.0
+gen 5 cand 5: F=40.83 pass1=48.0 chrF=31.1 SER=2.0
+gen 5 cand 6: F=43.24 pass1=50.0 chrF=34.1 SER=2.0
+gen 5 cand 7: F=43.98 pass1=50.0 chrF=34.9 SER=0.0
+== gen 5 done in 546s  best-so-far F=47.27  peak VRAM=10049MB
+gen 6 cand 0: F=41.48 pass1=48.0 chrF=31.7 SER=0.0
+gen 6 cand 1: F=43.89 pass1=54.0 chrF=28.7 SER=0.0
+gen 6 cand 2: F=42.22 pass1=48.0 chrF=34.5 SER=2.0
+gen 6 cand 3: F=43.03 pass1=52.0 chrF=29.6 SER=0.0
+gen 6 cand 4: F=43.38 pass1=48.0 chrF=36.4 SER=0.0
+gen 6 cand 5: F=47.60 pass1=56.0 chrF=35.0 SER=0.0
+gen 6 cand 6: F=42.15 pass1=50.0 chrF=30.4 SER=0.0
+gen 6 cand 7: F=40.34 pass1=48.0 chrF=28.8 SER=0.0
+== gen 6 done in 526s  best-so-far F=47.60  peak VRAM=10049MB
+gen 7 cand 0: F=40.84 pass1=46.0 chrF=35.1 SER=4.0
+gen 7 cand 1: F=45.04 pass1=54.0 chrF=31.6 SER=0.0
+gen 7 cand 2: F=45.76 pass1=52.0 chrF=36.4 SER=0.0
+gen 7 cand 3: F=48.41 pass1=58.0 chrF=34.0 SER=0.0
+gen 7 cand 4: F=46.35 pass1=56.0 chrF=32.9 SER=2.0
+gen 7 cand 5: F=42.83 pass1=50.0 chrF=32.1 SER=0.0
+gen 7 cand 6: F=42.87 pass1=48.0 chrF=35.2 SER=0.0
+gen 7 cand 7: F=45.67 pass1=54.0 chrF=33.2 SER=0.0
+== gen 7 done in 527s  best-so-far F=48.41  peak VRAM=10049MB
+gen 8 cand 0: F=46.83 pass1=54.0 chrF=36.1 SER=0.0
+gen 8 cand 1: F=37.49 pass1=42.0 chrF=33.7 SER=6.0
+gen 8 cand 2: F=40.12 pass1=44.0 chrF=34.3 SER=0.0
+gen 8 cand 3: F=45.69 pass1=54.0 chrF=34.2 SER=2.0
+gen 8 cand 4: F=42.73 pass1=52.0 chrF=29.8 SER=2.0
+gen 8 cand 5: F=43.75 pass1=50.0 chrF=35.4 SER=2.0
+gen 8 cand 6: F=41.16 pass1=48.0 chrF=31.9 SER=2.0
+gen 8 cand 7: F=45.62 pass1=54.0 chrF=33.0 SER=0.0
+== gen 8 done in 521s  best-so-far F=48.41  peak VRAM=10049MB
+gen 9 cand 0: F=47.69 pass1=56.0 chrF=35.2 SER=0.0
+gen 9 cand 1: F=45.97 pass1=54.0 chrF=33.9 SER=0.0
+gen 9 cand 2: F=48.98 pass1=58.0 chrF=36.5 SER=2.0
+gen 9 cand 3: F=45.78 pass1=52.0 chrF=36.5 SER=0.0
+gen 9 cand 4: F=48.16 pass1=58.0 chrF=33.4 SER=0.0
+gen 9 cand 5: F=41.39 pass1=46.0 chrF=36.5 SER=4.0
+gen 9 cand 6: F=40.52 pass1=48.0 chrF=29.3 SER=0.0
+gen 9 cand 7: F=44.58 pass1=50.0 chrF=36.4 SER=0.0
+== gen 9 done in 522s  best-so-far F=48.98  peak VRAM=10049MB
+gen 10 cand 0: F=44.97 pass1=56.0 chrF=29.4 SER=2.0
+gen 10 cand 1: F=46.80 pass1=54.0 chrF=36.0 SER=0.0
+gen 10 cand 2: F=43.94 pass1=50.0 chrF=36.8 SER=4.0
+gen 10 cand 3: F=43.50 pass1=48.0 chrF=37.7 SER=2.0
+gen 10 cand 4: F=44.56 pass1=50.0 chrF=36.4 SER=0.0
+gen 10 cand 5: F=45.69 pass1=52.0 chrF=36.2 SER=0.0
+gen 10 cand 6: F=45.22 pass1=52.0 chrF=35.0 SER=0.0
+gen 10 cand 7: F=44.55 pass1=50.0 chrF=36.4 SER=0.0
+== gen 10 done in 522s  best-so-far F=48.98  peak VRAM=10049MB
+champion: 9 48.9823067407555 [0.56786, 0.0298, 0.33611, 0.525, 0.22233, 0.41272]
