@@ -1,0 +1,43 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 371.80it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 24873.56it/s]
+layer 0 done
+layer 1 done
+layer 2 done
+layer 3 done
+layer 4 done
+layer 5 done
+layer 6 done
+layer 7 done
+layer 8 done
+layer 9 done
+layer 10 done
+layer 11 done
+layer 12 done
+layer 13 done
+layer 14 done
+layer 15 done
+layer 16 done
+layer 17 done
+layer 18 done
+layer 19 done
+layer 20 done
+layer 21 done
+layer 22 done
+layer 23 done
+layer 24 done
+layer 25 done
+layer 26 done
+layer 27 done
+layer 28 done
+layer 29 done
+layer 30 done
+layer 31 done
+layer 32 done
+layer 33 done
+layer 34 done
+layer 35 done
+                scr  scr_nonzero    cosine
+block                                     
+attention  0.451304     0.398032  0.282975
+mlp        0.412304     0.357300  0.374285
+saved heatmap
