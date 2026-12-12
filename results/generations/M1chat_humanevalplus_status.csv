@@ -1,0 +1,165 @@
+task_id,status,detail
+HumanEval/0,assertion_failure,AssertionError: plus mismatch
+HumanEval/1,passed,
+HumanEval/2,passed,
+HumanEval/3,passed,
+HumanEval/4,passed,
+HumanEval/5,passed,
+HumanEval/6,assertion_failure,AssertionError
+HumanEval/7,passed,
+HumanEval/8,passed,
+HumanEval/9,passed,
+HumanEval/10,passed,
+HumanEval/11,passed,
+HumanEval/12,passed,
+HumanEval/13,passed,
+HumanEval/14,passed,
+HumanEval/15,passed,
+HumanEval/16,passed,
+HumanEval/17,passed,
+HumanEval/18,passed,
+HumanEval/19,passed,
+HumanEval/20,assertion_failure,AssertionError
+HumanEval/21,passed,
+HumanEval/22,assertion_failure,AssertionError: plus mismatch
+HumanEval/23,passed,
+HumanEval/24,passed,
+HumanEval/25,passed,
+HumanEval/26,assertion_failure,AssertionError
+HumanEval/27,passed,
+HumanEval/28,passed,
+HumanEval/29,passed,
+HumanEval/30,passed,
+HumanEval/31,passed,
+HumanEval/32,runtime_error,ValueError: Polinomda sifir bulunamadi.
+HumanEval/33,assertion_failure,AssertionError
+HumanEval/34,passed,
+HumanEval/35,passed,
+HumanEval/36,assertion_failure,AssertionError
+HumanEval/37,assertion_failure,AssertionError
+HumanEval/38,assertion_failure,AssertionError
+HumanEval/39,assertion_failure,AssertionError
+HumanEval/40,passed,
+HumanEval/41,assertion_failure,AssertionError
+HumanEval/42,passed,
+HumanEval/43,assertion_failure,AssertionError
+HumanEval/44,passed,
+HumanEval/45,passed,
+HumanEval/46,timeout,timeout
+HumanEval/47,passed,
+HumanEval/48,passed,
+HumanEval/49,assertion_failure,AssertionError: plus mismatch
+HumanEval/50,passed,
+HumanEval/51,passed,
+HumanEval/52,passed,
+HumanEval/53,passed,
+HumanEval/54,passed,
+HumanEval/55,passed,
+HumanEval/56,passed,
+HumanEval/57,passed,
+HumanEval/58,passed,
+HumanEval/59,assertion_failure,AssertionError
+HumanEval/60,passed,
+HumanEval/61,passed,
+HumanEval/62,passed,
+HumanEval/63,timeout,timeout
+HumanEval/64,assertion_failure,AssertionError: Test 2
+HumanEval/65,assertion_failure,AssertionError
+HumanEval/66,passed,
+HumanEval/67,passed,
+HumanEval/68,syntax_error,"SyntaxError: '(' was never closed (<unknown>, line 78)"
+HumanEval/69,assertion_failure,AssertionError
+HumanEval/70,passed,
+HumanEval/71,passed,
+HumanEval/72,assertion_failure,AssertionError: plus mismatch
+HumanEval/73,assertion_failure,AssertionError
+HumanEval/74,assertion_failure,AssertionError
+HumanEval/75,assertion_failure,AssertionError
+HumanEval/76,runtime_error,ZeroDivisionError: integer modulo by zero
+HumanEval/77,assertion_failure,AssertionError: Third test error: False
+HumanEval/78,syntax_error,"IndentationError: expected an indented block after 'if' statement on line 39 (<unknown>, line 43)"
+HumanEval/79,passed,
+HumanEval/80,passed,
+HumanEval/81,name_error,NameError: name 'harf' is not defined
+HumanEval/82,passed,
+HumanEval/83,assertion_failure,AssertionError
+HumanEval/84,assertion_failure,AssertionError: Error
+HumanEval/85,assertion_failure,AssertionError
+HumanEval/86,assertion_failure,AssertionError
+HumanEval/87,passed,
+HumanEval/88,passed,
+HumanEval/89,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/90,assertion_failure,AssertionError
+HumanEval/91,assertion_failure,AssertionError: Test 1
+HumanEval/92,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/93,syntax_error,"IndentationError: expected an indented block after 'else' statement on line 50 (<unknown>, line 54)"
+HumanEval/94,passed,
+HumanEval/95,runtime_error,AttributeError: 'int' object has no attribute 'islower'
+HumanEval/96,assertion_failure,AssertionError
+HumanEval/97,assertion_failure,AssertionError: plus mismatch
+HumanEval/98,assertion_failure,AssertionError
+HumanEval/99,assertion_failure,AssertionError: Test 2
+HumanEval/100,assertion_failure,AssertionError: Test 3
+HumanEval/101,assertion_failure,AssertionError
+HumanEval/102,passed,
+HumanEval/103,assertion_failure,AssertionError
+HumanEval/104,passed,
+HumanEval/105,passed,
+HumanEval/106,assertion_failure,AssertionError
+HumanEval/107,passed,
+HumanEval/108,assertion_failure,AssertionError
+HumanEval/109,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/110,assertion_failure,AssertionError
+HumanEval/111,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/112,passed,
+HumanEval/113,assertion_failure,AssertionError: Test 1
+HumanEval/114,passed,
+HumanEval/115,assertion_failure,AssertionError: Error
+HumanEval/116,passed,
+HumanEval/117,assertion_failure,"AssertionError: First test error: ['Mary', 'a', 'had', 'lamb']"
+HumanEval/118,assertion_failure,AssertionError
+HumanEval/119,assertion_failure,AssertionError
+HumanEval/120,assertion_failure,AssertionError
+HumanEval/121,assertion_failure,AssertionError
+HumanEval/122,assertion_failure,AssertionError
+HumanEval/123,assertion_failure,AssertionError
+HumanEval/124,syntax_error,"SyntaxError: invalid syntax (<unknown>, line 59)"
+HumanEval/125,assertion_failure,AssertionError
+HumanEval/126,assertion_failure,AssertionError: This prints if this assert fails 5 (good for debugging!)
+HumanEval/127,assertion_failure,AssertionError
+HumanEval/128,assertion_failure,AssertionError
+HumanEval/129,syntax_error,"SyntaxError: unexpected character after line continuation character (<unknown>, line 81)"
+HumanEval/130,runtime_error,IndexError: list index out of range
+HumanEval/131,assertion_failure,AssertionError
+HumanEval/132,assertion_failure,AssertionError
+HumanEval/133,passed,
+HumanEval/134,assertion_failure,AssertionError
+HumanEval/135,assertion_failure,AssertionError
+HumanEval/136,runtime_error,ValueError: min() iterable argument is empty
+HumanEval/137,runtime_error,"ValueError: Geçersiz veri tipi. Sadece int, float veya str türünden veri girmelisiniz."
+HumanEval/138,passed,
+HumanEval/139,assertion_failure,AssertionError: Test 4
+HumanEval/140,assertion_failure,AssertionError: This prints if this assert fails 4 (good for debugging!)
+HumanEval/141,assertion_failure,AssertionError
+HumanEval/142,assertion_failure,AssertionError
+HumanEval/143,assertion_failure,AssertionError
+HumanEval/144,assertion_failure,AssertionError: test3
+HumanEval/145,assertion_failure,AssertionError
+HumanEval/146,passed,
+HumanEval/147,assertion_failure,AssertionError
+HumanEval/148,passed,
+HumanEval/149,assertion_failure,AssertionError
+HumanEval/150,passed,
+HumanEval/151,assertion_failure,AssertionError: This prints if this assert fails 5 (also good for debugging!)
+HumanEval/152,passed,
+HumanEval/153,assertion_failure,AssertionError: plus mismatch
+HumanEval/154,assertion_failure,AssertionError: test #3
+HumanEval/155,timeout,timeout
+HumanEval/156,passed,
+HumanEval/157,passed,
+HumanEval/158,assertion_failure,AssertionError: t2
+HumanEval/159,passed,
+HumanEval/160,assertion_failure,AssertionError
+HumanEval/161,passed,
+HumanEval/162,passed,
+HumanEval/163,assertion_failure,AssertionError: Test 1

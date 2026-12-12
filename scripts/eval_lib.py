@@ -76,8 +76,11 @@ _PLUS_CHECK = '''
 import json as _j, copy as _c, math as _m
 _ns = {{}}; exec({ref}, _ns); _ref = _ns[{ep!r}]
 def _eq(a, b, atol):
-    if isinstance(a, float) or isinstance(b, float):
+    _num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    if (isinstance(a, float) or isinstance(b, float)) and _num(a) and _num(b):
         return a == b or (atol and _m.isclose(a, b, abs_tol=atol)) or (a != a and b != b) or _m.isclose(a, b, rel_tol=1e-6, abs_tol=1e-9)
+    if isinstance(a, (list, tuple)) and type(a) == type(b) and len(a) == len(b):      # floats inside sequences get the same tolerance
+        return a == b or all(_eq(x, y, atol) for x, y in zip(a, b))
     return a == b
 for _a in _j.loads({inp}):
     _e = _ref(*_c.deepcopy(_a)); _g = {ep}(*_c.deepcopy(_a))
@@ -110,10 +113,11 @@ def _aliases(task):
                    if old != task["original_entry_point"] and re.search(rf"\b{re.escape(old)}\(", task["test"]))
 
 
-def humanevalplus_programs(tasks, completions):
+def humanevalplus_programs(tasks, completions, stops=HE_STOPS):
+    """stops: strings at which a completion is cut (pass () for code that is already complete, e.g. extracted from a chat answer)."""
     programs = []
     for t, c in zip(tasks, completions):
-        base = t["prompt"] + truncate(c, HE_STOPS) + "\n" + _aliases(t) + "\n\n" + t["test"] + f"\n\ncheck({t['entry_point']})\n"
+        base = t["prompt"] + truncate(c, stops) + "\n" + _aliases(t) + "\n\n" + t["test"] + f"\n\ncheck({t['entry_point']})\n"
         plus = _PLUS_CHECK.format(ref=repr(t["prompt"] + t["canonical_solution"]), ep=t["entry_point"], inp=repr(t["plus_input"]), atol=t["atol"] or 0)
         programs.append(base + plus)
     return programs

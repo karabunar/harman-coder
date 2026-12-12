@@ -11,7 +11,8 @@ from eval_lib import *
 import numpy as np, pandas as pd
 from math import comb
 
-PAIRS = [("M2n", "M2"), ("M2n", "B1"), ("M2n", "B2"), ("M2", "B1"), ("M2", "B2"), ("B1", "B2")]
+PAIRS = [("M2n", "M2"), ("M2n", "B1"), ("M2n", "B2"), ("M2", "B1"), ("M2", "B2"), ("B1", "B2"),
+         ("M2n", "M1"), ("M2", "M1"), ("M1", "B1"), ("M1", "B2")]
 GENERATIONS = RESULTS / "generations"
 
 
@@ -28,8 +29,8 @@ def evaluate(labels, bs, out_name):
         res = run_many(humanevalplus_programs(HE, he)); row = dict(label=lab, model=name, **{f"he_{k}": v for k, v in rates([s for s, _ in res]).items()})
         pd.DataFrame([dict(task_id=p["task_id"], status=s, detail=d) for p, (s, d) in zip(HE, res)]).to_csv(GENERATIONS / f"{lab}_humanevalplus_status.csv", index=False)
         print(row, flush=True)
-        out = RESULTS / out_name; prev = pd.read_csv(out) if out.exists() else pd.DataFrame()
-        pd.concat([prev[prev.label != lab] if len(prev) else prev, pd.DataFrame([row])]).to_csv(out, index=False)
+        table = RESULTS / out_name; prev = pd.read_csv(table) if table.exists() else pd.DataFrame()
+        pd.concat([prev[prev.label != lab] if len(prev) else prev, pd.DataFrame([row])]).to_csv(table, index=False)
 
 
 def mcnemar_exact(b, c):

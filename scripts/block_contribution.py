@@ -57,8 +57,15 @@ def run_models(mbpp, articles):
     return done
 
 
+def cut(text, n):
+    """First n characters of text, without a partial last word."""
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0]
+
+
 def compare(runs, references):
-    """Every variant against B1: differences in chrF++ and pass@1 with paired bootstrap intervals."""
+    """Every variant against B1: differences in chrF++ and pass@1 with paired bootstrap intervals.
+    chrF++ weights recall (beta = 2), so longer summaries score higher while they are shorter than the references. The *_lm columns repeat
+    the chrF++ comparison length-matched: for every article the summaries of B1 and of the variant are both cut to the shorter of the two."""
     metric = CHRF(word_order=2)
     stats = {v: np.array(metric._extract_corpus_statistics(runs[v]["summaries"], [references])) for v in VARIANTS}
     chrf = lambda s: metric._compute_score_from_stats(list(s.sum(0))).score       # corpus score of a (re)sample
@@ -70,9 +77,15 @@ def compare(runs, references):
         c_lo, c_hi = np.percentile(np.array([chrf(stats[v][i]) for i in idx]) - boot_b1, [2.5, 97.5])
         d = 100 * (passed[v] - passed["B1"])
         p_lo, p_hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
+        n = [min(len(a), len(b)) for a, b in zip(runs[v]["summaries"], runs["B1"]["summaries"])]
+        lm_v, lm_b = (np.array(metric._extract_corpus_statistics([cut(t, k) for t, k in zip(runs[x]["summaries"], n)], [references]))
+                      for x in (v, "B1"))
+        l_lo, l_hi = np.percentile([chrf(lm_v[i]) - chrf(lm_b[i]) for i in idx], [2.5, 97.5])
         rows.append(dict(variant=v, pass_at_1=100 * passed[v].mean(), dpass=d.mean(), dpass_lo=p_lo, dpass_hi=p_hi,
                          chrf=chrf(stats[v]), dchrf=chrf(stats[v]) - chrf(stats["B1"]), dchrf_lo=c_lo, dchrf_hi=c_hi,
-                         syntax_error_pct=rates(runs[v]["status"])["syntax_error_pct"]))
+                         syntax_error_pct=rates(runs[v]["status"])["syntax_error_pct"],
+                         mean_chars=float(np.mean([len(t) for t in runs[v]["summaries"]])),
+                         dchrf_lm=chrf(lm_v) - chrf(lm_b), dchrf_lm_lo=l_lo, dchrf_lm_hi=l_hi))
     return pd.DataFrame(rows)
 
 
@@ -83,10 +96,14 @@ def figure(df, path):
     names = [f"Layers {b * BLOCK}–{b * BLOCK + BLOCK - 1}" for b in range(N_BLOCKS)] + [f"All {N_LAYERS} layers (B2)"]
     ypos = list(range(N_BLOCKS)) + [N_BLOCKS + .6]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=True, gridspec_kw=dict(wspace=0.08))
-    panels = (("dchrf", "Turkish summarisation\nΔ chrF++ vs. B1 (points)", (-9, 10)), ("dpass", "Code generation\nΔ pass@1 vs. B1 (pp)", (-29, 14)))
+    panels = (("dchrf_lm", "Turkish summarisation, length-matched\nΔ chrF++ vs. B1 (points; grey: not matched)", (-14, 10)),
+              ("dpass", "Code generation\nΔ pass@1 vs. B1 (pp)", (-29, 14)))
     for ax, (col, title, xlim) in zip(axs, panels):
         ax.axvline(0, color=muted, lw=1)
         for y, (_, r) in zip(ypos, d.iterrows()):
+            if col == "dchrf_lm":                       # the unmatched difference, which follows summary length
+                ax.plot([r.dchrf_lo, r.dchrf_hi], [y + .3, y + .3], color="#b9b8b3", lw=1.5, solid_capstyle="round")
+                ax.plot(r.dchrf, y + .3, "o", ms=4, color="#b9b8b3", zorder=2)
             v, lo, hi = r[col], r[f"{col}_lo"], r[f"{col}_hi"]
             ax.plot([lo, hi], [y, y], color=blue, lw=2, solid_capstyle="round")
             ax.plot(v, y, "D" if r.variant == "all" else "o", ms=8, mfc=blue if lo > 0 or hi < 0 else "white", mec=blue, mew=2, zorder=3)

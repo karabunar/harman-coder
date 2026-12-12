@@ -1,0 +1,165 @@
+task_id,status,detail
+HumanEval/0,assertion_failure,AssertionError: plus mismatch
+HumanEval/1,assertion_failure,AssertionError
+HumanEval/2,passed,
+HumanEval/3,passed,
+HumanEval/4,passed,
+HumanEval/5,passed,
+HumanEval/6,assertion_failure,AssertionError
+HumanEval/7,passed,
+HumanEval/8,passed,
+HumanEval/9,passed,
+HumanEval/10,assertion_failure,AssertionError
+HumanEval/11,passed,
+HumanEval/12,passed,
+HumanEval/13,passed,
+HumanEval/14,passed,
+HumanEval/15,passed,
+HumanEval/16,passed,
+HumanEval/17,passed,
+HumanEval/18,passed,
+HumanEval/19,assertion_failure,AssertionError
+HumanEval/20,passed,
+HumanEval/21,passed,
+HumanEval/22,assertion_failure,AssertionError: plus mismatch
+HumanEval/23,passed,
+HumanEval/24,passed,
+HumanEval/25,passed,
+HumanEval/26,assertion_failure,AssertionError
+HumanEval/27,passed,
+HumanEval/28,passed,
+HumanEval/29,passed,
+HumanEval/30,passed,
+HumanEval/31,passed,
+HumanEval/32,runtime_error,"TypeError: must be real number, not NoneType"
+HumanEval/33,assertion_failure,AssertionError
+HumanEval/34,passed,
+HumanEval/35,passed,
+HumanEval/36,assertion_failure,AssertionError
+HumanEval/37,assertion_failure,AssertionError
+HumanEval/38,passed,
+HumanEval/39,name_error,NameError: name 'is_prime' is not defined
+HumanEval/40,passed,
+HumanEval/41,assertion_failure,AssertionError
+HumanEval/42,passed,
+HumanEval/43,assertion_failure,AssertionError
+HumanEval/44,passed,
+HumanEval/45,passed,
+HumanEval/46,timeout,timeout
+HumanEval/47,passed,
+HumanEval/48,passed,
+HumanEval/49,passed,
+HumanEval/50,passed,
+HumanEval/51,passed,
+HumanEval/52,passed,
+HumanEval/53,passed,
+HumanEval/54,passed,
+HumanEval/55,timeout,timeout
+HumanEval/56,passed,
+HumanEval/57,assertion_failure,AssertionError
+HumanEval/58,passed,
+HumanEval/59,assertion_failure,AssertionError
+HumanEval/60,passed,
+HumanEval/61,passed,
+HumanEval/62,passed,
+HumanEval/63,timeout,timeout
+HumanEval/64,assertion_failure,AssertionError: Test 2
+HumanEval/65,assertion_failure,AssertionError
+HumanEval/66,passed,
+HumanEval/67,runtime_error,ValueError: invalid literal for int() with base 10: 'and'
+HumanEval/68,syntax_error,"SyntaxError: invalid syntax (<unknown>, line 71)"
+HumanEval/69,assertion_failure,AssertionError
+HumanEval/70,passed,
+HumanEval/71,passed,
+HumanEval/72,passed,
+HumanEval/73,assertion_failure,AssertionError
+HumanEval/74,passed,
+HumanEval/75,assertion_failure,AssertionError
+HumanEval/76,runtime_error,ZeroDivisionError: integer modulo by zero
+HumanEval/77,timeout,timeout
+HumanEval/78,syntax_error,"SyntaxError: '[' was never closed (<unknown>, line 33)"
+HumanEval/79,assertion_failure,AssertionError
+HumanEval/80,passed,
+HumanEval/81,passed,
+HumanEval/82,assertion_failure,AssertionError
+HumanEval/83,assertion_failure,AssertionError
+HumanEval/84,passed,
+HumanEval/85,assertion_failure,AssertionError
+HumanEval/86,assertion_failure,AssertionError
+HumanEval/87,passed,
+HumanEval/88,passed,
+HumanEval/89,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/90,assertion_failure,AssertionError
+HumanEval/91,assertion_failure,AssertionError: Test 2
+HumanEval/92,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/93,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/94,passed,
+HumanEval/95,runtime_error,AttributeError: 'int' object has no attribute 'islower'
+HumanEval/96,assertion_failure,AssertionError
+HumanEval/97,assertion_failure,AssertionError: plus mismatch
+HumanEval/98,assertion_failure,AssertionError
+HumanEval/99,assertion_failure,AssertionError: Test 1
+HumanEval/100,passed,
+HumanEval/101,assertion_failure,AssertionError
+HumanEval/102,passed,
+HumanEval/103,assertion_failure,AssertionError
+HumanEval/104,assertion_failure,AssertionError
+HumanEval/105,passed,
+HumanEval/106,assertion_failure,AssertionError
+HumanEval/107,passed,
+HumanEval/108,assertion_failure,AssertionError
+HumanEval/109,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/110,assertion_failure,AssertionError
+HumanEval/111,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/112,assertion_failure,AssertionError
+HumanEval/113,assertion_failure,AssertionError: Test 1
+HumanEval/114,passed,
+HumanEval/115,passed,
+HumanEval/116,passed,
+HumanEval/117,assertion_failure,"AssertionError: First test error: ['Mary', 'lamb']"
+HumanEval/118,assertion_failure,AssertionError
+HumanEval/119,assertion_failure,AssertionError
+HumanEval/120,assertion_failure,AssertionError
+HumanEval/121,assertion_failure,AssertionError
+HumanEval/122,assertion_failure,AssertionError
+HumanEval/123,assertion_failure,AssertionError
+HumanEval/124,assertion_failure,AssertionError: plus mismatch
+HumanEval/125,assertion_failure,AssertionError
+HumanEval/126,assertion_failure,AssertionError: This prints if this assert fails 5 (good for debugging!)
+HumanEval/127,name_error,NameError: name 'asal' is not defined
+HumanEval/128,assertion_failure,AssertionError
+HumanEval/129,assertion_failure,AssertionError
+HumanEval/130,assertion_failure,AssertionError
+HumanEval/131,assertion_failure,AssertionError
+HumanEval/132,assertion_failure,AssertionError
+HumanEval/133,passed,
+HumanEval/134,assertion_failure,AssertionError
+HumanEval/135,assertion_failure,AssertionError
+HumanEval/136,passed,
+HumanEval/137,assertion_failure,AssertionError
+HumanEval/138,assertion_failure,AssertionError
+HumanEval/139,assertion_failure,AssertionError: Test 4
+HumanEval/140,assertion_failure,AssertionError: This prints if this assert fails 3 (good for debugging!)
+HumanEval/141,assertion_failure,AssertionError
+HumanEval/142,passed,
+HumanEval/143,assertion_failure,AssertionError
+HumanEval/144,assertion_failure,AssertionError: test3
+HumanEval/145,assertion_failure,AssertionError
+HumanEval/146,assertion_failure,AssertionError
+HumanEval/147,assertion_failure,AssertionError
+HumanEval/148,passed,
+HumanEval/149,assertion_failure,AssertionError
+HumanEval/150,passed,
+HumanEval/151,assertion_failure,AssertionError: This prints if this assert fails 2 (good for debugging!)
+HumanEval/152,passed,
+HumanEval/153,assertion_failure,AssertionError
+HumanEval/154,assertion_failure,AssertionError: test #3
+HumanEval/155,timeout,timeout
+HumanEval/156,passed,
+HumanEval/157,assertion_failure,AssertionError
+HumanEval/158,assertion_failure,AssertionError: t2
+HumanEval/159,passed,
+HumanEval/160,assertion_failure,AssertionError
+HumanEval/161,assertion_failure,AssertionError
+HumanEval/162,passed,
+HumanEval/163,assertion_failure,AssertionError: Test 1

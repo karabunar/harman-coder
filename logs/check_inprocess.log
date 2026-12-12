@@ -1,0 +1,12 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 190650.18it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.88it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.56it/s]
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'model': 'M2', 'arithmetic': 'f32', 'n': 15, 'start': 0, 'fitness': 62.33089490574115, 'pass1_val': 73.33333333333333, 'chrf_val': 45.827237264352874, 'ser_val': 0.0}
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'model': 'M2', 'arithmetic': 'bf16', 'n': 15, 'start': 0, 'fitness': 62.33089490574115, 'pass1_val': 73.33333333333333, 'chrf_val': 45.827237264352874, 'ser_val': 0.0}
+{'model': '_n', 'arithmetic': 'f32', 'n': 50, 'start': 0, 'fitness': 46.54438169729261, 'pass1_val': 54.0, 'chrf_val': 36.36095424323152, 'ser_val': 2.0}
+{'model': '_n', 'arithmetic': 'f32', 'n': 40, 'start': 50, 'fitness': 44.27617532057627, 'pass1_val': 55.0, 'chrf_val': 29.44043830144068, 'ser_val': 2.5}
+{'model': '_n', 'arithmetic': 'bf16', 'n': 50, 'start': 0, 'fitness': 46.54438169729261, 'pass1_val': 54.0, 'chrf_val': 36.36095424323152, 'ser_val': 2.0}
+{'model': '_n', 'arithmetic': 'bf16', 'n': 40, 'start': 50, 'fitness': 44.27617532057627, 'pass1_val': 55.0, 'chrf_val': 29.44043830144068, 'ser_val': 2.5}

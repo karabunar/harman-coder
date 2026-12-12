@@ -11,7 +11,7 @@ Merged models: [Harman-Coder-3B-M2](https://huggingface.co/karabunar/Harman-Code
 | label | method | notes |
 |---|---|---|
 | B1, B2 | parents | code specialist / Turkish specialist |
-| M1 | SLERP, t = 0.5 | baseline of the proposal |
+| M1 | SLERP, t = 0.5 | baseline of the proposal (`configs/slerp.yml`) |
 | M2 | E-Merge (CMA-ES), as in the proposal | w ∈ [0,1]^6 (6 blocks × 6 layers), λ = 8, 10 generations, σ0 = 0.25, effective seed 161090 (see below), validation 15 MBPP-TR + 15 MLSUM-TR (`configs/evo.yml`) |
 | M2n | E-Merge, norm-balanced | same search, but w_eff = w^0.396 and non-layer tensors pinned; validation 50 + 50, top-3 candidates re-validated on a fresh 40 + 40 split, effective seed 297898 (`configs/evo_n.yml`) |
 
@@ -47,10 +47,10 @@ simply large compared with it. In practice the re-parametrisation w_eff = w^0.39
 instead of 0.5). Pinning the non-layer tensors has almost no effect, because delta is close to zero there.
 
 ## Benchmark and metrics (this repository: code side)
-- **Code:** `DogukanUrker/HumanEvalPlus-TR` (164 tasks): original assertions + EvalPlus extra inputs checked against the canonical solution, sandboxed Python,
+- **Code:** `DogukanUrker/HumanEvalPlus-TR` (164 tasks): original assertions + EvalPlus extra inputs checked against the canonical solution, each program in its own Python process (10 s, 4 GB),
   pass@1, Syntax Error Rate (SER), assertion/runtime-error rates. All models are decoded with the same settings (greedy, no repetition penalty, same end-of-sequence tokens; `gen_utils.load` overrides the `generation_config.json` that only B1 ships). *Dataset fix:* the translation renamed helper functions defined in the prompts (`poly -> polinom`, ...)
   while the tests still call the original names, so HumanEval/32, 38 and 50 fail for every model including the canonical solution; `eval_lib._aliases` adds aliases from the
-  dataset's `rename_map` (canonical solutions: 164/164 pass; a constant `return None`: 0/164).
+  dataset's `rename_map` (canonical solutions: 164/164 pass; a constant `return None`: 0/164). Outputs on the extra inputs are compared with a tolerance for floats, also inside lists and tuples (without this, HumanEval/21 fails for correct solutions).
 - **Statistics:** paired bootstrap 95 % CI (10 000 resamples over tasks, seed 0) and exact McNemar test.
 - The Turkish side enters the CMA-ES fitness through chrF++ on an MLSUM-TR *validation* split (15 + 15 / 50 + 50 articles, disjoint from the test articles); the MLSUM-TR test evaluation and the Pareto analysis are not part of this repository.
 
@@ -58,24 +58,41 @@ instead of 0.5). Pinning the non-layer tensors has almost no effect, because del
 
 | label | pass@1 | SER | assertion failures |
 |---|--:|--:|--:|
-| B1 (code parent) | 42.68 | 4.27 | 46.34 |
-| B2 (Turkish parent) | 27.44 | 3.05 | 62.20 |
-| M2 (E-Merge, proposal) | 35.98 | 2.44 | 56.10 |
-| M2n (E-Merge, norm-balanced) | **43.29** | 1.22 | 48.78 |
+| B1 (code parent) | 43.29 | 4.27 | 45.73 |
+| B2 (Turkish parent) | 28.05 | 3.05 | 61.59 |
+| M1 (SLERP, t = 0.5) | 39.63 | 3.05 | 51.22 |
+| M2 (E-Merge, proposal) | 36.59 | 2.44 | 55.49 |
+| M2n (E-Merge, norm-balanced) | 43.90 | 1.22 | 48.17 |
+| uniform alpha = 0.38 (mean alpha of M2n; post-hoc control) | 43.90 | 1.22 | 48.17 |
+| uniform alpha = 0.50 (post-hoc control) | 39.63 | 1.83 | 51.22 |
+| uniform alpha = 0.59 (mean alpha of M2; post-hoc control) | 36.59 | 3.05 | 55.49 |
+| DARE (density 0.3, alpha 0.4; selected on validation) | 37.20 | 0.61 | 54.27 |
 
 Tables: `results/code_results.csv`, tests `results/significance.csv`; search logs `results/evo_log*.csv`.
+
+**Block-wise vs. uniform.** A uniform blend theta_code + alpha * delta with the mean alpha of each block-wise merge scores the same pass@1 as that merge:
+alpha = 0.38 vs. M2n 3/3 discordant tasks, alpha = 0.59 vs. M2 4/4 (both McNemar p = 1.0; `results/alpha_controls*.csv`). The M2n-M2 difference is accounted for by
+the mean alpha; no effect of the block-wise allocation on code is measured. Selected by the search fitness with the M2n protocol, the single coefficient is alpha = 0,
+i.e. B1 (`results/alpha_best.json`). These baselines were added after the main experiments (`scripts/alpha_sweep.py`, `scripts/delta_methods.py`).
+
+**Chat template (post-hoc control).** The table above decodes every model in completion mode. Through the chat template (`scripts/chat_eval.py`,
+`results/chat_control*.csv`) pass@1 is 62.20 (B1), 29.27 (B2), 45.73 (M1), 40.24 (M2) and 50.00 (M2n): the order is the same, B2 stays low (so its weak code accuracy is not a
+decoding artefact), but M2n is 12.2 pp below B1 (6/26 discordant tasks, McNemar p < 0.001). The parity of M2n with B1 holds in completion mode only.
 
 Main findings (single seed; read with the confidence intervals in `results/significance.csv`):
 - Both E-Merge models are significantly better than the Turkish parent B2 on code (McNemar p < 0.01).
 - M2n is 7.3 pp above M2 (14/2 discordant tasks, p = 0.004) and statistically indistinguishable from the code parent B1 (p = 1.00);
-  M2 is 6.7 pp below B1 (p = 0.043, not significant after a Bonferroni correction over the 6 pairwise tests). M2n applies less of delta than M2, but it also
+  M2 is 6.7 pp below B1 (p = 0.043, not significant after a Bonferroni correction over the 10 pairwise tests). M2n applies less of delta than M2, but it also
   uses a larger validation set and a re-validation step, so this comparison does not isolate which change produced the gain.
-- **H1** (uniform blends raise syntax/assertion errors) concerns the SLERP model and is not evaluated in this repository.
-- **H2** (block-wise search beats static blending): the code comparison with SLERP (M1) is not part of this repository. For the link between sign conflict and the recipe,
+- **H1** (uniform blends raise syntax/assertion errors) is not supported on the code side: M1 has a syntax error rate of 3.05 % (parents 4.27 and 3.05 %) and an
+  assertion failure rate of 51.22 % (parents 45.73 and 61.59 %), i.e. it lies between the parents. M1 solves exactly the tasks that the uniform linear blend with
+  alpha = 0.5 solves.
+- **H2** (block-wise search beats static blending): on code neither block-wise merge differs significantly from M1 (M2 -3.0 pp, p = 0.27; M2n +4.3 pp, p = 0.065),
+  and uniform blends with the same mean alpha score the same (see above). For the link between sign conflict and the recipe,
   two analyses are reported (Spearman over 6 blocks, exact permutation p; |rho| >= 0.886 is needed for p < 0.05 with n = 6):
   - as defined in the proposal, with task vectors relative to theta0, block-wise SCR vs. w* (code weight): M2 attention +0.09 (p = 0.92), MLP -0.77 (p = 0.10);
     M2n attention -0.09 (p = 0.92), MLP -0.94 (p = 0.017) (`results/scr_vs_evo.json`, `results/scr_vs_evo_n.json`). The single value below 0.05 does not survive a
-    Bonferroni correction over the 6 distinct correlations (2 searches x attention / MLP / cosine), and since tau_TR contains tau_code, SCR here does not measure a
+    Bonferroni correction over the 10 correlations reported here and in the next item (threshold 0.005), nor over the 6 SCR / cosine ones alone (0.0083), and since tau_TR contains tau_code, SCR here does not measure a
     conflict between two independent updates;
   - following the lineage, sign disruption rate of delta relative to B1 vs. alpha: M2 all +0.37 (p = 0.50), attention -0.43 (p = 0.42), MLP +0.37 (p = 0.50);
     M2n all -0.03 (p = 1.00), attention -0.37 (p = 0.50), MLP -0.03 (p = 1.00) (`results/tensor_diagnostics_spearman.json`).
@@ -91,10 +108,13 @@ no multiple-comparison correction; no test set used, no model selected from it).
 
 ![Block contribution](results/block_contribution.png)
 
-- chrF++ gains over B1 are concentrated in layers 6-11 (+5.2), 18-23 (+5.5) and 24-29 (+2.9); the intervals of the other three blocks include zero.
-- No single block changes pass@1 detectably (-3.3 to +3.3 points; the intervals are wide). All layers together (B2) lose 17.8 points of pass@1 and do not gain chrF++.
-- This supports treating blocks differently, but it does not show that the search found the best allocation: both searches gave layers 18-23 a small alpha (0.20, 0.23).
-  Single-block changes do not capture interactions between blocks. Numbers: `results/block_contribution.csv`.
+- Without length matching, chrF++ rises over B1 in layers 6-11 (+5.2), 18-23 (+5.5) and 24-29 (+2.9). These are the three variants that write the longest summaries
+  (156, 161, 147 characters on average; B1 127, references 198), and chrF++ weights recall. With the summaries of B1 and of the variant cut to the same length per
+  article, the differences are +0.9, +0.1 and -0.2 and their intervals include zero (`dchrf_lm*` columns). **The apparent chrF++ gains are a length effect; no block
+  detectably improves Turkish summaries.** The same effect applies to the chrF++ term of the search fitness.
+- No single block changes pass@1 detectably (-3.3 to +3.3 points; the intervals are wide). All layers together (B2) lose 17.8 points of pass@1 and 3.5 points of chrF++
+  (length-matched: -10.1); at least 39 of the 90 B2 summaries contain advice phrases from its data-science instruction data instead of a summary (0 for B1).
+- Single-block changes do not capture interactions between blocks. Numbers: `results/block_contribution.csv`.
 
 ## Limitations
 - One seed per search; 15 + 15 validation tasks (proposal) are noisy - re-validation of the
@@ -102,6 +122,12 @@ no multiple-comparison correction; no test set used, no model selected from it).
 - theta_TR is a third-party fine-tune (Wikipedia CPT + data-science SFT), published as full weights; it is a weak code model, so "Turkish specialist" is domain-skewed.
 - The parents are not independent (see Model lineage). delta carries no code training, so there is little reason to expect a merge to exceed B1 on code.
 - Single shared RTX A4000. HumanEvalPlus-TR differences < 3-4 pp are within noise (n = 164).
+- The Turkish axis is weak: on the validation articles B2 scores below B1 in chrF++ (it is a data-science chat fine-tune, not a general Turkish model), and chrF++ on
+  short summaries follows output length (see the block analysis). With this metric the two parents do not span a code-language trade-off.
+- The HumanEvalPlus-TR prompts contain no Turkish diacritics (0 of 164 prompts), while the MBPP-TR validation prompts do; search and test differ in orthography.
+- Both parents are chat models but are decoded in completion mode without a chat template (zero9's template is kept in `merged_models/zero9_tr/_orig`). This is the
+  same for every model; the chat-template control changes the absolute numbers and the distance of the merges to B1, not the order of the models.
+- "Sandbox" means a separate interpreter process with a time and memory limit; it does not isolate the file system or the network.
 - Model loading prints a spurious tokenizer-regex warning for the merged directories (tokenizer copied from Coder-Instruct); outputs are unaffected.
 
 ## Reproduce
@@ -116,9 +142,17 @@ python scripts/evaluate_code.py --stats-only   # pass@1 bootstrap / McNemar (als
 python scripts/weight_analysis.py corr         # block-wise SCR vs w* (M2); `--tag n` for M2n
 python scripts/weight_analysis.py delta        # per-layer analysis of theta_TR - theta_Instruct
 python scripts/block_contribution.py           # which blocks carry the Turkish adaptation (validation data)
+python scripts/alpha_sweep.py                  # single-coefficient baseline, selected with the M2n protocol
+python scripts/alpha_sweep.py --controls 0.38,0.5,0.59   # post-hoc: uniform blends at fixed alpha on HumanEvalPlus-TR, no selection
+python scripts/delta_methods.py                # trim / DARE on delta, selected with the M2n protocol
+python scripts/check_repro.py                  # CPU: replay both searches from their seeds; canonical solutions 164/164, `return None` 0/164
+python scripts/check_inprocess.py              # champions merged in process, scored on their validation splits (noise check)
+python scripts/check_batchsize.py              # the same champions scored at generation batch sizes 20 / 10 / 5 / 1 (noise check)
+python scripts/chat_eval.py                    # post-hoc: HumanEvalPlus-TR through the chat template instead of raw completion
+python scripts/evo_search.py rescore           # search fitness of the built M2 vs. the logged champion (M2n: --tag n --model evo_n --nval 50)
 ```
 The CMA-ES search (`evo_search.py search` / `rerank`) needs the 6-block merge function, which is not part of this repository (`scripts/block_merge.py`
-is only its interface). To evaluate the SLERP model (M1) with this pipeline, add its entry to `MODELS` in `scripts/common.py`.
+is only its interface). M1 is built with `bash scripts/run_merges.sh slerp` and evaluated like the other models (`evaluate_code.py --models M1`).
 Note: zero9's `config.json`/tokenizer files were replaced by the Coder-Instruct ones (`use_cache=false` and a list-valued `extra_special_tokens` break/slow transformers 4.57); weights are untouched.
 Results explorer (per-task code and test outcome of the four models, and an interactive layer map; from cached files, no GPU) and its tests:
 ```bash
@@ -134,6 +168,7 @@ Large artifacts (`merged_models/`, `.hf_cache/`, `.venv/`) are not part of the r
 ## Layout
 - `scripts/evo_lib.py` chromosome (6 blocks -> 36 layers, + the norm-balanced parametrisation) and MergeKit recipe writer; `block_merge.py` interface of the 6-block merge function.
 - `scripts/evo_search.py` `search` (CMA-ES and its fitness), `rerank` (fresh-split re-validation of the top-k candidates), `verify` (recipe == in-process merge, max rel. error 0.006, bf16 rounding).
+- `scripts/alpha_sweep.py` single-coefficient baseline and fixed-alpha controls; `scripts/delta_methods.py` trim / DARE baselines on delta.
 - `scripts/block_contribution.py` one-block-at-a-time analysis of delta on validation data (`results/block_contribution.csv/png`; cached outputs in `results/generations/`).
 - `scripts/eval_lib.py` benchmarks, sandbox, metrics; `gen_utils.py` batched greedy generation; `evaluate_code.py` HumanEvalPlus-TR + bootstrap / McNemar; `run_merges.sh` MergeKit runner.
 - `scripts/weight_analysis.py` `compat` (basin compatibility; `--tr-only` skips the pairs that need Qwen2.5-3B), `scr` and `corr` (sign-conflict analysis: `results/scr_analysis.csv`, `scr_heatmap.png`,

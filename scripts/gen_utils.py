@@ -5,6 +5,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 # without this it would be decoded differently from the other models.
 REPETITION_PENALTY = 1.0
 EOS_TOKEN_IDS = [151645, 151643]                             # <|im_end|>, <|endoftext|>
+OOM_RETRIES = 20                                             # waits of 30 s at batch size 1 before giving up
 
 def default_dtype():
     """bf16 (used for all reported numbers); fp16 on GPUs without native bf16, e.g. a Colab T4."""
@@ -24,9 +25,10 @@ def free(model):
 
 @torch.no_grad()
 def generate(tok, model, prompts, max_new_tokens=256, bs=16, stop_strings=None, desc="", progress=True):
-    """Greedy decoding. Halves the batch size and retries on CUDA OOM (the GPU is shared)."""
+    """Greedy decoding. Halves the batch size and retries on CUDA OOM (the GPU is shared); at batch size 1 it waits and retries
+    at most OOM_RETRIES times. Every change of batch size is printed, because padding can change bf16 outputs slightly."""
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
-    out = [None] * len(prompts); s = 0
+    out = [None] * len(prompts); s = 0; waits = 0
     it = None
     if progress:
         from tqdm import tqdm; it = tqdm(total=len(prompts), desc=desc)
@@ -39,7 +41,12 @@ def generate(tok, model, prompts, max_new_tokens=256, bs=16, stop_strings=None, 
                                pad_token_id=tok.pad_token_id, **kw)
         except torch.OutOfMemoryError:
             gc.collect(); torch.cuda.empty_cache()
-            if bs == 1: time.sleep(30)
+            if bs == 1:
+                waits += 1
+                if waits > OOM_RETRIES: raise
+                time.sleep(30)
+            else:
+                print(f"[generate] CUDA OOM at item {s}: batch size {bs} -> {bs // 2}", flush=True)
             bs = max(1, bs // 2); continue
         new = g[:, enc.input_ids.shape[1]:]
         for i, t in zip(idx, tok.batch_decode(new, skip_special_tokens=True)): out[i] = t

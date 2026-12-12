@@ -11,6 +11,9 @@ rerank   guard against selection bias: re-evaluate the top-k candidates of a fin
 verify   check that the MergeKit-built champion equals the in-process block-wise lerp that CMA-ES optimised (relative error per tensor; the
          expected max error is bf16 rounding, ~5e-3).   M2: verify      M2n: verify --tag n --warp --model evo_n
 
+rescore  score the built model with the search fitness and compare with the logged value of the champion (results/evo_rescore[_n].json).
+         M2: rescore      M2n: rescore --tag n --model evo_n --nval 50
+
 Fitness (maximised, all terms in %):  F = GAMMA * pass@1 + (1 - GAMMA) * chrF++ - DELTA * SER
 pass@1 / SER come from executing the model's MBPP-TR solutions, chrF++ from its MLSUM-TR validation summaries.
 --warp uses the norm-balanced parametrisation (see evo_lib.eff_weight)."""
@@ -18,7 +21,7 @@ import sys, os, json, time, argparse, pickle
 sys.path.insert(0, os.path.dirname(__file__))
 from evo_lib import *
 from evo_lib import _state_dict
-import cma, pandas as pd
+import cma, numpy as np, pandas as pd
 from eval_lib import *
 from gen_utils import load, generate
 from block_merge import LayerMerger
@@ -134,6 +137,30 @@ def verify(a):
     print(result)
 
 
+def rescore(a):
+    """Score the MergeKit-built model itself with the search fitness and compare with the value logged for the champion during the search.
+    Unlike `verify`, this does not rely on the merge formula: it checks that the model that was built behaves like the candidate that was scored."""
+    suffix = f"_{a.tag}" if a.tag else ""
+    with open(RESULTS / f"evo_best{suffix}.json") as f:
+        best = json.load(f)
+    log = pd.read_csv(RESULTS / f"evo_log{suffix}.csv")
+    logged = log[log.w.map(json.loads).map(lambda w: np.allclose(w, best["w"], atol=1e-5))].iloc[0]
+    tok, model = load(str(MERGED / a.model))
+    result = dict(model=a.model, search_split=dict(n=a.nval, start=0, logged=dict(fitness=float(logged.fitness), pass1_val=float(logged.pass1_val),
+                                                                                chrf_val=float(logged.chrf_val), ser_val=float(logged.ser_val))))
+    F, m = candidate_fitness(tok, model, mbpp_tr_val(a.nval, 0), mlsum("validation", a.nval, 0))
+    result["search_split"]["built"] = dict(fitness=F, **m)
+    if "fresh_split" in best:
+        lo, hi = best["fresh_split"]["mbpp"]
+        row = next(r for r in best["revalidation"] if np.allclose(r["w"], best["w"]))
+        F, m = candidate_fitness(tok, model, mbpp_tr_val(hi - lo, lo), mlsum("validation", hi - lo, lo))
+        result["fresh_split"] = dict(n=hi - lo, start=lo, logged=dict(fitness=row["fresh_fitness"], pass1_val=row["fresh_pass1"], chrf_val=row["fresh_chrf"],
+                                                                      ser_val=row["fresh_ser"]), built=dict(fitness=F, **m))
+    with open(RESULTS / f"evo_rescore{suffix}.json", "w") as f:
+        json.dump(result, f, indent=1)
+    print(json.dumps(result, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
@@ -158,6 +185,11 @@ def main():
     v.add_argument("--warp", action="store_true")
     v.add_argument("--model", default="evo")
     v.set_defaults(run=verify)
+    c = sub.add_parser("rescore")
+    c.add_argument("--tag", default="")
+    c.add_argument("--model", default="evo")
+    c.add_argument("--nval", type=int, default=15, help="size of the search validation split (M2: 15, M2n: 50)")
+    c.set_defaults(run=rescore)
     a = ap.parse_args()
     a.run(a)
 

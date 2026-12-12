@@ -20,10 +20,11 @@ N_LAYERS = 36
 N_BLOCKS = 6                                  # the chromosome has 6 genes, each covering 6 contiguous layers
 
 # Models evaluated on HumanEvalPlus-TR: label -> (display name, path / HF id).
-# The SLERP model M1 and its evaluation are not part of this repository.
+# M1 is built from configs/slerp.yml (bash scripts/run_merges.sh slerp).
 MODELS = {
     "B1": ("Qwen-Coder (B1)", CODE_ID),
     "B2": ("Zero9-TR (B2)", str(TR_DIR)),
+    "M1": ("SLERP t=0.5 (M1)", str(MERGED / "slerp")),
     "M2": ("E-Merge CMA-ES (M2)", str(MERGED / "evo")),
     "M2n": ("E-Merge norm-balanced (M2n)", str(MERGED / "evo_n")),
 }

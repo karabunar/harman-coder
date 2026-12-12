@@ -1,0 +1,9 @@
+# M1: uniform SLERP baseline of the proposal, t = 0.5 for every tensor (t = 0: code parent B1, t = 1: Turkish parent B2)
+merge_method: slerp
+base_model: Qwen/Qwen2.5-Coder-3B-Instruct
+models:
+  - model: Qwen/Qwen2.5-Coder-3B-Instruct
+  - model: merged_models/zero9_tr
+parameters:
+  t: 0.5
+dtype: bfloat16

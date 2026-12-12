@@ -1,0 +1,23 @@
+The tokenizer you are loading from '<repo>/merged_models/evo' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:24<00:24, 24.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:30<00:00, 13.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:30<00:00, 15.20s/it]
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{
+ "model": "evo",
+ "search_split": {
+  "n": 15,
+  "start": 0,
+  "logged": {
+   "fitness": 62.61118475697194,
+   "pass1_val": 73.33333333333333,
+   "chrf_val": 46.52796189242988,
+   "ser_val": 0.0
+  },
+  "built": {
+   "fitness": 61.054186848958366,
+   "pass1_val": 73.33333333333333,
+   "chrf_val": 42.635467122395944,
+   "ser_val": 0.0
+  }
+ }
+}

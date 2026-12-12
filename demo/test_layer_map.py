@@ -20,7 +20,7 @@ def test_svg_has_one_hover_column_per_layer_with_its_details():
     cols = re.findall(r'<g class="col" tabindex="0" data-layer="(\d+)">', html)
     assert cols == [str(i) for i in range(36)]
     sixth = html.split('data-layer="6">')[1].split('data-layer="7">')[0]
-    assert "Katman 6 · blok 6–11" in sixth and "M2 0.90" in sixth and "M2n 0.75" in sixth and "+5.2*" in sixth
+    assert "Katman 6 · blok 6–11" in sixth and "M2 0.90" in sixth and "M2n 0.75" in sixth and "+0.9" in sixth and "+0.9*" not in sixth
     assert ":hover .info" in html
 
 

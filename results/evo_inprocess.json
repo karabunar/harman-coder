@@ -1,0 +1,62 @@
+[
+ {
+  "model": "M2",
+  "arithmetic": "f32",
+  "n": 15,
+  "start": 0,
+  "fitness": 62.33089490574115,
+  "pass1_val": 73.33333333333333,
+  "chrf_val": 45.827237264352874,
+  "ser_val": 0.0
+ },
+ {
+  "model": "M2",
+  "arithmetic": "bf16",
+  "n": 15,
+  "start": 0,
+  "fitness": 62.33089490574115,
+  "pass1_val": 73.33333333333333,
+  "chrf_val": 45.827237264352874,
+  "ser_val": 0.0
+ },
+ {
+  "model": "_n",
+  "arithmetic": "f32",
+  "n": 50,
+  "start": 0,
+  "fitness": 46.54438169729261,
+  "pass1_val": 54.0,
+  "chrf_val": 36.36095424323152,
+  "ser_val": 2.0
+ },
+ {
+  "model": "_n",
+  "arithmetic": "f32",
+  "n": 40,
+  "start": 50,
+  "fitness": 44.27617532057627,
+  "pass1_val": 55.0,
+  "chrf_val": 29.44043830144068,
+  "ser_val": 2.5
+ },
+ {
+  "model": "_n",
+  "arithmetic": "bf16",
+  "n": 50,
+  "start": 0,
+  "fitness": 46.54438169729261,
+  "pass1_val": 54.0,
+  "chrf_val": 36.36095424323152,
+  "ser_val": 2.0
+ },
+ {
+  "model": "_n",
+  "arithmetic": "bf16",
+  "n": 40,
+  "start": 50,
+  "fitness": 44.27617532057627,
+  "pass1_val": 55.0,
+  "chrf_val": 29.44043830144068,
+  "ser_val": 2.5
+ }
+]

@@ -19,7 +19,7 @@ X0, CW, RH, WIDTH = 96, 23, 21, 940                      # left margin, column w
 class Layers:
     alpha: dict        # model -> 36 shares of delta = theta_TR - theta_code
     stats: list        # per layer: module -> {rdm, sdr, top128_energy}
-    gain: list         # per block: (chrF++ change, lo, hi) when delta is added to that block only
+    gain: list         # per block: (length-matched chrF++ change, lo, hi) when delta is added to that block only
 
 
 def load_layers(root: Path = ROOT) -> Layers:
@@ -31,7 +31,7 @@ def load_layers(root: Path = ROOT) -> Layers:
     t = pd.read_csv(res / "tensor_diagnostics.csv").set_index(["layer", "module"])
     stats = [{m: t.loc[(l, m), ["rdm", "sdr", "top128_energy"]].to_dict() for m in MODULES} for l in range(36)]
     g = pd.read_csv(res / "block_contribution.csv").set_index("variant")
-    gain = [tuple(float(v) for v in g.loc[f"block{b}", ["dchrf", "dchrf_lo", "dchrf_hi"]]) for b in range(6)]
+    gain = [tuple(float(v) for v in g.loc[f"block{b}", ["dchrf_lm", "dchrf_lm_lo", "dchrf_lm_hi"]]) for b in range(6)]
     return Layers(alpha, stats, gain)
 
 
@@ -61,7 +61,7 @@ def _info(m: Layers, l: int, top: int, rdm_max: float) -> str:
     b = l // 6
     out = [_text(0, top, f"Katman {l} · blok {6 * b}–{6 * b + 5}", 15, weight="bold"),
            _text(0, top + 22, "Türkçe güncellemenin payı α:   " + " · ".join(f"{k} {v[l]:.2f}" for k, v in m.alpha.items()), 13),
-           _text(0, top + 42, f"Güncelleme yalnız bu bloğa eklenince chrF++ değişimi (doğrulama verisi): {gain_label(m.gain[b])}", 13)]
+           _text(0, top + 42, f"Güncelleme yalnız bu bloğa eklenince chrF++ değişimi (uzunluk eşlemeli, doğrulama verisi): {gain_label(m.gain[b])}", 13)]
     heads = (("projeksiyon", 0), ("‖δ‖ / ‖θ_code‖", 110), ("işareti değişen ağırlık", 470), ("δ enerjisi, ilk 128 tekil değer", 660))
     out += [_text(x, top + 68, h, 11, MUTED) for h, x in heads]
     for k, mod in enumerate(MODULES):
@@ -81,7 +81,7 @@ def render(m: Layers) -> str:
     info_top = axis + 42
     height = info_top + 88 + 18 * len(MODULES)
     base = [_text(0, 13, "(a) Her katmanda Türkçe güncellemenin payı α", 12, weight="bold"),
-            _text(0, g_top - 8, "(b) Güncelleme tek bloğa eklenince chrF++ değişimi (doğrulama; * %95 GA sıfırı içermiyor)", 12, weight="bold"),
+            _text(0, g_top - 8, "(b) Güncelleme tek bloğa eklenince chrF++ değişimi (uzunluk eşlemeli; doğrulama; * %95 GA sıfırı içermiyor)", 12, weight="bold"),
             _text(0, c_top - 8, "(c) Güncellemenin göreli büyüklüğü ‖δ‖ / ‖θ_code‖", 12, weight="bold")]
     for r, (name, vals) in enumerate(m.alpha.items()):
         y = a_top + RH * r

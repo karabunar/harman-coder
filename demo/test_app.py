@@ -4,7 +4,7 @@ D = app.load_data()
 
 
 def test_pass_counts_match_report():
-    assert {l: app.n_passed(D, l) for l in app.LABELS} == {"B1": 70, "B2": 45, "M2": 59, "M2n": 71}
+    assert {l: app.n_passed(D, l) for l in app.LABELS} == {"B1": 71, "B2": 46, "M2": 60, "M2n": 72}
 
 
 def test_status_aligned_with_benchmark():

@@ -1,6 +1,6 @@
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3979.42it/s]
 Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.27it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.12it/s]
-/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
   return options_class(*args, **kwargs)
 {'method': 'trim', 'density': 0.3, 'alpha': 0.4, 'fitness': 40.69502263755121, 'pass1_val': 48.0, 'chrf_val': 29.737556593878033, 'ser_val': 0.0}
 {'method': 'trim', 'density': 0.3, 'alpha': 0.7, 'fitness': 38.54876338169901, 'pass1_val': 44.0, 'chrf_val': 34.371908454247524, 'ser_val': 8.0}
@@ -17,7 +17,7 @@
 <unknown>:2: SyntaxWarning: invalid decimal literal
 {'method': 'dare', 'density': 0.6, 'alpha': 0.7, 'fitness': -15.869561567227581, 'pass1_val': 0.0, 'chrf_val': 10.326096081931047, 'ser_val': 100.0}
 {'method': 'dare', 'density': 0.6, 'alpha': 1.0, 'fitness': -17.85837616099878, 'pass1_val': 0.0, 'chrf_val': 5.354059597503054, 'ser_val': 100.0}
-/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
   return options_class(*args, **kwargs)
 {'method': 'trim', 'density': 0.6, 'alpha': 0.4, 'fitness': 39.21296371340487, 'pass1_val': 47.5, 'chrf_val': 28.032409283512173, 'ser_val': 2.5}
 {'method': 'dare', 'density': 0.3, 'alpha': 0.4, 'fitness': 42.8954111808885, 'pass1_val': 52.5, 'chrf_val': 30.98852795222126, 'ser_val': 5.0}

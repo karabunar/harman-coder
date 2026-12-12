@@ -20,7 +20,7 @@ HumanEval/17,passed,
 HumanEval/18,passed,
 HumanEval/19,passed,
 HumanEval/20,assertion_failure,AssertionError
-HumanEval/21,assertion_failure,AssertionError: plus mismatch
+HumanEval/21,passed,
 HumanEval/22,assertion_failure,AssertionError: plus mismatch
 HumanEval/23,passed,
 HumanEval/24,passed,

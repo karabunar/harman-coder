@@ -1,0 +1,24 @@
+{'label': 'B1', 'mode': 'chat', 'n': 164, 'pass_at_1': 62.19512195121951, 'syntax_error_pct': 1.829268292682927, 'name_error_pct': 0.6097560975609756, 'assertion_failure_pct': 31.70731707317073, 'runtime_error_pct': 1.2195121951219512, 'timeout_pct': 2.4390243902439024}
+{'label': 'B2', 'mode': 'chat', 'n': 164, 'pass_at_1': 29.26829268292683, 'syntax_error_pct': 3.658536585365854, 'name_error_pct': 1.2195121951219512, 'assertion_failure_pct': 60.97560975609756, 'runtime_error_pct': 3.048780487804878, 'timeout_pct': 1.829268292682927}
+The tokenizer you are loading from '<repo>/merged_models/slerp' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.07s/it]
+M1:chat:   0%|          | 0/164 [00:00<?, ?it/s]M1:chat:  10%|▉         | 16/164 [00:17<02:44,  1.11s/it]M1:chat:  20%|█▉        | 32/164 [00:32<02:12,  1.00s/it]M1:chat:  29%|██▉       | 48/164 [00:44<01:41,  1.14it/s]M1:chat:  39%|███▉      | 64/164 [01:03<01:41,  1.01s/it]M1:chat:  49%|████▉     | 80/164 [01:23<01:31,  1.09s/it]M1:chat:  59%|█████▊    | 96/164 [01:58<01:39,  1.47s/it]M1:chat:  68%|██████▊   | 112/164 [02:22<01:16,  1.48s/it]M1:chat:  78%|███████▊  | 128/164 [02:56<01:00,  1.68s/it]M1:chat:  88%|████████▊ | 144/164 [03:27<00:35,  1.75s/it]M1:chat:  98%|█████████▊| 160/164 [04:09<00:08,  2.03s/it]M1:chat: 100%|██████████| 164/164 [04:33<00:00,  2.43s/it]M1:chat: 100%|██████████| 164/164 [04:33<00:00,  1.67s/it]
+{'label': 'M1', 'mode': 'chat', 'n': 164, 'pass_at_1': 45.73170731707317, 'syntax_error_pct': 3.048780487804878, 'name_error_pct': 0.6097560975609756, 'assertion_failure_pct': 45.1219512195122, 'runtime_error_pct': 3.658536585365854, 'timeout_pct': 1.829268292682927}
+{'label': 'M2', 'mode': 'chat', 'n': 164, 'pass_at_1': 40.24390243902439, 'syntax_error_pct': 3.048780487804878, 'name_error_pct': 0.6097560975609756, 'assertion_failure_pct': 50.609756097560975, 'runtime_error_pct': 3.658536585365854, 'timeout_pct': 1.829268292682927}
+{'label': 'M2n', 'mode': 'chat', 'n': 164, 'pass_at_1': 50.0, 'syntax_error_pct': 3.048780487804878, 'name_error_pct': 1.2195121951219512, 'assertion_failure_pct': 42.073170731707314, 'runtime_error_pct': 1.829268292682927, 'timeout_pct': 1.829268292682927}
+           a               b  pass_a  pass_b    diff   ci_lo   ci_hi  a_only  b_only  mcnemar_p
+0    B1 chat   B1 completion  62.195  43.293  18.902  12.195  26.220      35       4      0.000
+1    B2 chat   B2 completion  29.268  28.049   1.220  -3.659   6.098      10       8      0.815
+2    M1 chat   M1 completion  45.732  39.634   6.098   0.000  12.805      20      10      0.099
+3    M2 chat   M2 completion  40.244  36.585   3.659  -1.829   9.146      14       8      0.286
+4   M2n chat  M2n completion  50.000  43.902   6.098   0.000  12.195      18       8      0.076
+5    B1 chat         B2 chat  62.195  29.268  32.927  25.000  41.463      59       5      0.000
+6    B1 chat         M1 chat  62.195  45.732  16.463   9.146  23.780      35       8      0.000
+7    B1 chat         M2 chat  62.195  40.244  21.951  14.634  29.878      43       7      0.000
+8    B1 chat        M2n chat  62.195  50.000  12.195   5.488  18.902      26       6      0.001
+9    B2 chat         M1 chat  29.268  45.732 -16.463 -23.171 -10.366       3      30      0.000
+10   B2 chat         M2 chat  29.268  40.244 -10.976 -17.073  -5.488       4      22      0.001
+11   B2 chat        M2n chat  29.268  50.000 -20.732 -28.049 -14.024       3      37      0.000
+12   M1 chat         M2 chat  45.732  40.244   5.488   1.829   9.756      11       2      0.022
+13   M1 chat        M2n chat  45.732  50.000  -4.268  -8.537   0.000       3      10      0.092
+14   M2 chat        M2n chat  40.244  50.000  -9.756 -15.854  -3.659       5      21      0.002

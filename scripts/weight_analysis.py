@@ -87,7 +87,7 @@ def compat(a):
 
 
 # ---------------- scr ----------------
-def scr(a=None):
+def scr(args=None):
     t0, tc, tt = Lazy(BASE_ID), Lazy(CODE_ID), Lazy(str(TR_DIR))
     rows = []
     for l in range(36):
@@ -96,15 +96,15 @@ def scr(a=None):
                 sub = "self_attn" if blk == "attention" else "mlp"
                 k = f"model.layers.{l}.{sub}.{m}.weight"
                 w0 = t0.get(k).float()
-                a = tc.get(k).float() - w0; b = tt.get(k).float() - w0
-                sa, sb = torch.sign(a), torch.sign(b)
+                tau_c = tc.get(k).float() - w0; tau_t = tt.get(k).float() - w0
+                sa, sb = torch.sign(tau_c), torch.sign(tau_t)
                 both = (sa != 0) & (sb != 0)
-                n = a.numel()
+                n = tau_c.numel()
                 rows.append(dict(layer=l, block=blk, module=m, numel=n,
                     scr=(sa != sb).float().mean().item(),
                     scr_nonzero=((sa != sb) & both).sum().item() / max(both.sum().item(), 1),
-                    cosine=torch.nn.functional.cosine_similarity(a.flatten(), b.flatten(), dim=0).item(),
-                    norm_code=a.norm().item(), norm_tr=b.norm().item()))
+                    cosine=torch.nn.functional.cosine_similarity(tau_c.flatten(), tau_t.flatten(), dim=0).item(),
+                    norm_code=tau_c.norm().item(), norm_tr=tau_t.norm().item()))
         print(f"layer {l} done", flush=True)
     df = pd.DataFrame(rows); RESULTS.mkdir(exist_ok=True)
     df.to_csv(RESULTS / "scr_analysis.csv", index=False)

@@ -1,6 +1,6 @@
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 62953.91it/s]
 Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.74it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.80it/s]
-/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
   return options_class(*args, **kwargs)
 {'alpha': 0.0, 'fitness': 43.32364824486229, 'pass1_val': 54.0, 'chrf_val': 27.30912061215573, 'ser_val': 0.0}
 {'alpha': 0.1, 'fitness': 39.7287081399851, 'pass1_val': 46.0, 'chrf_val': 30.32177034996276, 'ser_val': 0.0}
@@ -13,7 +13,7 @@
 {'alpha': 0.8, 'fitness': 37.57544908326933, 'pass1_val': 42.0, 'chrf_val': 33.93862270817334, 'ser_val': 6.0}
 {'alpha': 0.9, 'fitness': 31.560932246554525, 'pass1_val': 36.0, 'chrf_val': 31.902330616386315, 'ser_val': 14.0}
 {'alpha': 1.0, 'fitness': 25.596245771164888, 'pass1_val': 34.0, 'chrf_val': 23.990614427912217, 'ser_val': 22.0}
-/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+<repo>/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
   return options_class(*args, **kwargs)
 {'alpha': 0.0, 'fitness': 41.82288831365995, 'pass1_val': 52.5, 'chrf_val': 27.057220784149877, 'ser_val': 2.5}
 {'alpha': 0.2, 'fitness': 40.27941592164659, 'pass1_val': 50.0, 'chrf_val': 28.198539804116464, 'ser_val': 5.0}
