@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from eval_lib import truncate, HE_STOPS   # the exact cleaning applied before execution
+import layer_map
 
 LABELS = ["B1", "B2", "M2", "M2n"]
 
@@ -119,7 +120,8 @@ def build_ui(d: Data) -> gr.Blocks:
         with gr.Tab("Görev karşılaştırma"):
             with gr.Row():
                 mode = gr.Radio(MODES, value=MODES[0], label="Göster", scale=1)
-                task = gr.Dropdown(choices=task_choices(d, False), value=0, label="Görev", scale=3)
+                task = gr.Dropdown(choices=task_choices(d, False), value=0, label="Görev", scale=3,
+                                   allow_custom_value=True)   # the filter swaps the choices; a stale value sent just before the swap must not raise
             prompt = gr.Code(language="python", label="Prompt")
             boxes = []
             for row in (LABELS[:2], LABELS[2:]):
@@ -135,6 +137,9 @@ def build_ui(d: Data) -> gr.Blocks:
             gr.Dataframe(_summary_table(d), label="HumanEvalPlus-TR (164 görev)", interactive=False)
             gr.Dataframe(_significance_table(d), label="pass@1 farkı: bootstrap %95 GA ve McNemar", interactive=False)
             gr.Markdown(FINDINGS)
+        with gr.Tab("Katman haritası"):
+            gr.Markdown("Qwen2.5-Coder-3B'nin 36 katmanı, 6 arama bloğu halinde. δ = θ_TR − θ_code (Türkçe güncelleme); birleşik katman = θ_code + α·δ.")
+            gr.HTML(layer_map.render(layer_map.load_layers(ROOT)))
     return demo
 
 

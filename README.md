@@ -120,7 +120,7 @@ python scripts/block_contribution.py           # which blocks carry the Turkish 
 The CMA-ES search (`evo_search.py search` / `rerank`) needs the 6-block merge function, which is not part of this repository (`scripts/block_merge.py`
 is only its interface). To evaluate the SLERP model (M1) with this pipeline, add its entry to `MODELS` in `scripts/common.py`.
 Note: zero9's `config.json`/tokenizer files were replaced by the Coder-Instruct ones (`use_cache=false` and a list-valued `extra_special_tokens` break/slow transformers 4.57); weights are untouched.
-Results explorer (per-task code and test outcome of the four models, from cached files, no GPU) and its tests:
+Results explorer (per-task code and test outcome of the four models, and an interactive layer map; from cached files, no GPU) and its tests:
 ```bash
 python demo/app.py               # http://127.0.0.1:7860
 python -m pytest demo
@@ -139,7 +139,7 @@ Large artifacts (`merged_models/`, `.hf_cache/`, `.venv/`) are not part of the r
 - `scripts/weight_analysis.py` `compat` (basin compatibility; `--tr-only` skips the pairs that need Qwen2.5-3B), `scr` and `corr` (sign-conflict analysis: `results/scr_analysis.csv`, `scr_heatmap.png`,
   `scr_vs_evo.json/png` for M2, `scr_vs_evo_n.json/png` for M2n), `delta` (per-layer analysis of theta_TR - theta_Instruct: relative magnitude, sign disruption rate, cosine, top-128
   singular-value energy, block-level Spearman against the evolved recipes: `results/tensor_diagnostics*`).
-- `demo/` results explorer (`app.py`) and its tests.
+- `demo/` results explorer (`app.py`), interactive layer map (`layer_map.py`) and their tests.
 - `results/` CSV/JSON/PNG outputs, `results/generations/` raw model outputs and per-task status, `configs/` MergeKit recipes, `logs/` run logs (the local project path is replaced by `<repo>`), `benchmarks/` cached HumanEvalPlus-TR.
 
 ## Data and model licences
