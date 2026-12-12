@@ -1,0 +1,165 @@
+task_id,status,detail
+HumanEval/0,assertion_failure,AssertionError
+HumanEval/1,assertion_failure,AssertionError
+HumanEval/2,passed,
+HumanEval/3,passed,
+HumanEval/4,passed,
+HumanEval/5,passed,
+HumanEval/6,assertion_failure,AssertionError
+HumanEval/7,passed,
+HumanEval/8,passed,
+HumanEval/9,passed,
+HumanEval/10,assertion_failure,AssertionError
+HumanEval/11,passed,
+HumanEval/12,passed,
+HumanEval/13,passed,
+HumanEval/14,assertion_failure,AssertionError
+HumanEval/15,passed,
+HumanEval/16,passed,
+HumanEval/17,passed,
+HumanEval/18,runtime_error,RecursionError: maximum recursion depth exceeded
+HumanEval/19,passed,
+HumanEval/20,passed,
+HumanEval/21,assertion_failure,AssertionError: plus mismatch
+HumanEval/22,assertion_failure,AssertionError: plus mismatch
+HumanEval/23,passed,
+HumanEval/24,passed,
+HumanEval/25,timeout,timeout
+HumanEval/26,assertion_failure,AssertionError
+HumanEval/27,passed,
+HumanEval/28,passed,
+HumanEval/29,passed,
+HumanEval/30,passed,
+HumanEval/31,passed,
+HumanEval/32,runtime_error,"TypeError: must be real number, not NoneType"
+HumanEval/33,assertion_failure,AssertionError
+HumanEval/34,passed,
+HumanEval/35,passed,
+HumanEval/36,assertion_failure,AssertionError
+HumanEval/37,assertion_failure,AssertionError
+HumanEval/38,passed,
+HumanEval/39,assertion_failure,AssertionError
+HumanEval/40,passed,
+HumanEval/41,assertion_failure,AssertionError
+HumanEval/42,passed,
+HumanEval/43,assertion_failure,AssertionError
+HumanEval/44,passed,
+HumanEval/45,passed,
+HumanEval/46,timeout,timeout
+HumanEval/47,passed,
+HumanEval/48,passed,
+HumanEval/49,assertion_failure,AssertionError
+HumanEval/50,passed,
+HumanEval/51,passed,
+HumanEval/52,passed,
+HumanEval/53,passed,
+HumanEval/54,passed,
+HumanEval/55,timeout,timeout
+HumanEval/56,passed,
+HumanEval/57,assertion_failure,AssertionError
+HumanEval/58,assertion_failure,AssertionError: plus mismatch
+HumanEval/59,assertion_failure,AssertionError
+HumanEval/60,passed,
+HumanEval/61,passed,
+HumanEval/62,passed,
+HumanEval/63,timeout,timeout
+HumanEval/64,assertion_failure,AssertionError: Test 2
+HumanEval/65,assertion_failure,AssertionError
+HumanEval/66,passed,
+HumanEval/67,passed,
+HumanEval/68,assertion_failure,AssertionError: Error
+HumanEval/69,passed,
+HumanEval/70,assertion_failure,AssertionError
+HumanEval/71,assertion_failure,AssertionError
+HumanEval/72,passed,
+HumanEval/73,assertion_failure,AssertionError
+HumanEval/74,passed,
+HumanEval/75,assertion_failure,AssertionError
+HumanEval/76,assertion_failure,AssertionError: plus mismatch
+HumanEval/77,assertion_failure,AssertionError: Third test error: False
+HumanEval/78,assertion_failure,AssertionError: First test error: None
+HumanEval/79,passed,
+HumanEval/80,passed,
+HumanEval/81,passed,
+HumanEval/82,passed,
+HumanEval/83,assertion_failure,AssertionError
+HumanEval/84,passed,
+HumanEval/85,assertion_failure,AssertionError
+HumanEval/86,assertion_failure,AssertionError: plus mismatch
+HumanEval/87,assertion_failure,AssertionError
+HumanEval/88,assertion_failure,AssertionError: Error
+HumanEval/89,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/90,assertion_failure,AssertionError
+HumanEval/91,assertion_failure,AssertionError: Test 2
+HumanEval/92,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/93,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/94,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/95,runtime_error,TypeError: 'dict_keys' object is not subscriptable
+HumanEval/96,assertion_failure,AssertionError
+HumanEval/97,assertion_failure,AssertionError: plus mismatch
+HumanEval/98,assertion_failure,AssertionError
+HumanEval/99,assertion_failure,AssertionError: Test 1
+HumanEval/100,passed,
+HumanEval/101,assertion_failure,AssertionError
+HumanEval/102,assertion_failure,AssertionError
+HumanEval/103,assertion_failure,AssertionError
+HumanEval/104,assertion_failure,AssertionError
+HumanEval/105,runtime_error,"TypeError: list indices must be integers or slices, not list"
+HumanEval/106,assertion_failure,AssertionError
+HumanEval/107,passed,
+HumanEval/108,assertion_failure,AssertionError
+HumanEval/109,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/110,assertion_failure,AssertionError
+HumanEval/111,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/112,passed,
+HumanEval/113,assertion_failure,AssertionError: Test 1
+HumanEval/114,passed,
+HumanEval/115,assertion_failure,AssertionError: Error
+HumanEval/116,passed,
+HumanEval/117,assertion_failure,"AssertionError: First test error: ['little', 'lamb']"
+HumanEval/118,assertion_failure,AssertionError
+HumanEval/119,assertion_failure,AssertionError
+HumanEval/120,syntax_error,"SyntaxError: invalid syntax (<unknown>, line 43)"
+HumanEval/121,assertion_failure,AssertionError
+HumanEval/122,assertion_failure,AssertionError
+HumanEval/123,assertion_failure,AssertionError
+HumanEval/124,assertion_failure,AssertionError
+HumanEval/125,assertion_failure,AssertionError
+HumanEval/126,assertion_failure,AssertionError: This prints if this assert fails 5 (good for debugging!)
+HumanEval/127,assertion_failure,AssertionError
+HumanEval/128,assertion_failure,AssertionError
+HumanEval/129,assertion_failure,AssertionError
+HumanEval/130,runtime_error,RecursionError: maximum recursion depth exceeded
+HumanEval/131,runtime_error,IndexError: list index out of range
+HumanEval/132,assertion_failure,AssertionError
+HumanEval/133,passed,
+HumanEval/134,assertion_failure,AssertionError
+HumanEval/135,assertion_failure,AssertionError
+HumanEval/136,passed,
+HumanEval/137,runtime_error,"ValueError: could not convert string to float: '2,3'"
+HumanEval/138,assertion_failure,AssertionError
+HumanEval/139,assertion_failure,AssertionError: Test 4
+HumanEval/140,assertion_failure,AssertionError: This prints if this assert fails 3 (good for debugging!)
+HumanEval/141,assertion_failure,AssertionError
+HumanEval/142,passed,
+HumanEval/143,assertion_failure,AssertionError: plus mismatch
+HumanEval/144,assertion_failure,AssertionError: test2
+HumanEval/145,assertion_failure,AssertionError
+HumanEval/146,assertion_failure,AssertionError
+HumanEval/147,assertion_failure,AssertionError
+HumanEval/148,assertion_failure,AssertionError: Second test error: ()
+HumanEval/149,assertion_failure,AssertionError
+HumanEval/150,assertion_failure,AssertionError
+HumanEval/151,assertion_failure,AssertionError: plus mismatch
+HumanEval/152,passed,
+HumanEval/153,assertion_failure,AssertionError
+HumanEval/154,assertion_failure,AssertionError: test #1
+HumanEval/155,timeout,timeout
+HumanEval/156,runtime_error,RecursionError: maximum recursion depth exceeded
+HumanEval/157,assertion_failure,AssertionError
+HumanEval/158,assertion_failure,AssertionError: t1
+HumanEval/159,assertion_failure,AssertionError: Error
+HumanEval/160,assertion_failure,AssertionError
+HumanEval/161,assertion_failure,AssertionError
+HumanEval/162,passed,
+HumanEval/163,assertion_failure,AssertionError: Test 1

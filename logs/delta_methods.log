@@ -1,0 +1,30 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3979.42it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.27it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.12it/s]
+/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'method': 'trim', 'density': 0.3, 'alpha': 0.4, 'fitness': 40.69502263755121, 'pass1_val': 48.0, 'chrf_val': 29.737556593878033, 'ser_val': 0.0}
+{'method': 'trim', 'density': 0.3, 'alpha': 0.7, 'fitness': 38.54876338169901, 'pass1_val': 44.0, 'chrf_val': 34.371908454247524, 'ser_val': 8.0}
+{'method': 'trim', 'density': 0.3, 'alpha': 1.0, 'fitness': 30.376291515733193, 'pass1_val': 34.0, 'chrf_val': 33.940728789332994, 'ser_val': 18.0}
+{'method': 'trim', 'density': 0.6, 'alpha': 0.4, 'fitness': 42.437279284661805, 'pass1_val': 50.0, 'chrf_val': 31.093198211654517, 'ser_val': 0.0}
+{'method': 'trim', 'density': 0.6, 'alpha': 0.7, 'fitness': 38.572649709236394, 'pass1_val': 42.0, 'chrf_val': 35.431624273090975, 'ser_val': 4.0}
+{'method': 'trim', 'density': 0.6, 'alpha': 1.0, 'fitness': 24.75835204020049, 'pass1_val': 32.0, 'chrf_val': 26.89588010050122, 'ser_val': 26.0}
+{'method': 'dare', 'density': 0.3, 'alpha': 0.4, 'fitness': 41.28148037124742, 'pass1_val': 46.0, 'chrf_val': 35.20370092811855, 'ser_val': 2.0}
+{'method': 'dare', 'density': 0.3, 'alpha': 0.7, 'fitness': -2.07300806756926, 'pass1_val': 2.0, 'chrf_val': 31.81747983107685, 'ser_val': 80.0}
+{'method': 'dare', 'density': 0.3, 'alpha': 1.0, 'fitness': -18.62948634617373, 'pass1_val': 0.0, 'chrf_val': 3.426284134565674, 'ser_val': 100.0}
+{'method': 'dare', 'density': 0.6, 'alpha': 0.4, 'fitness': 38.693296340945174, 'pass1_val': 44.0, 'chrf_val': 33.73324085236294, 'ser_val': 6.0}
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+{'method': 'dare', 'density': 0.6, 'alpha': 0.7, 'fitness': -15.869561567227581, 'pass1_val': 0.0, 'chrf_val': 10.326096081931047, 'ser_val': 100.0}
+{'method': 'dare', 'density': 0.6, 'alpha': 1.0, 'fitness': -17.85837616099878, 'pass1_val': 0.0, 'chrf_val': 5.354059597503054, 'ser_val': 100.0}
+/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'method': 'trim', 'density': 0.6, 'alpha': 0.4, 'fitness': 39.21296371340487, 'pass1_val': 47.5, 'chrf_val': 28.032409283512173, 'ser_val': 2.5}
+{'method': 'dare', 'density': 0.3, 'alpha': 0.4, 'fitness': 42.8954111808885, 'pass1_val': 52.5, 'chrf_val': 30.98852795222126, 'ser_val': 5.0}
+{'method': 'trim', 'density': 0.3, 'alpha': 0.4, 'fitness': 39.75721728927961, 'pass1_val': 47.5, 'chrf_val': 29.39304322319903, 'ser_val': 2.5}
+DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:   0%|          | 0/164 [00:00<?, ?it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  10%|▉         | 16/164 [00:05<00:52,  2.82it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  20%|█▉        | 32/164 [00:11<00:46,  2.82it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  29%|██▉       | 48/164 [00:34<01:39,  1.17it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  39%|███▉      | 64/164 [00:45<01:19,  1.25it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  49%|████▉     | 80/164 [00:54<00:59,  1.42it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  59%|█████▊    | 96/164 [01:19<01:08,  1.00s/it]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  68%|██████▊   | 112/164 [01:32<00:48,  1.08it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  78%|███████▊  | 128/164 [01:43<00:30,  1.17it/s]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  88%|████████▊ | 144/164 [02:14<00:23,  1.20s/it]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus:  98%|█████████▊| 160/164 [02:44<00:05,  1.40s/it]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus: 100%|██████████| 164/164 [03:02<00:00,  1.72s/it]DM{'method': 'dare', 'density': 0.3, 'alpha': 0.4}:humanevalplus: 100%|██████████| 164/164 [03:02<00:00,  1.11s/it]
+DM {'method': 'dare', 'density': 0.3, 'alpha': 0.4} {'n': 164, 'pass_at_1': 36.58536585365854, 'syntax_error_pct': 0.6097560975609756, 'name_error_pct': 0.0, 'assertion_failure_pct': 54.8780487804878, 'runtime_error_pct': 4.878048780487805, 'timeout_pct': 3.048780487804878}
+     a   b method  density  alpha  pass_a  pass_b   diff  ci_lo   ci_hi  a_only  b_only  mcnemar_p
+0  M2n  DM   dare      0.3    0.4  43.293  36.585  6.707  1.220  12.195      16       5      0.027
+1   M2  DM   dare      0.3    0.4  35.976  36.585 -0.610 -5.488   4.878       9      10      1.000
+2   B1  DM   dare      0.3    0.4  42.683  36.585  6.098  0.610  11.585      16       6      0.052

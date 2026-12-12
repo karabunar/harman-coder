@@ -1,0 +1,38 @@
+{
+ "best": {
+  "method": "dare",
+  "density": 0.3,
+  "alpha": 0.4
+ },
+ "revalidation": [
+  {
+   "method": "trim",
+   "density": 0.6,
+   "alpha": 0.4,
+   "fitness": 39.21296371340487,
+   "pass1_val": 47.5,
+   "chrf_val": 28.032409283512173,
+   "ser_val": 2.5
+  },
+  {
+   "method": "dare",
+   "density": 0.3,
+   "alpha": 0.4,
+   "fitness": 42.8954111808885,
+   "pass1_val": 52.5,
+   "chrf_val": 30.98852795222126,
+   "ser_val": 5.0
+  },
+  {
+   "method": "trim",
+   "density": 0.3,
+   "alpha": 0.4,
+   "fitness": 39.75721728927961,
+   "pass1_val": 47.5,
+   "chrf_val": 29.39304322319903,
+   "ser_val": 2.5
+  }
+ ],
+ "nval": 50,
+ "nfresh": 40
+}

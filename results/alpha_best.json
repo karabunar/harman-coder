@@ -1,0 +1,28 @@
+{
+ "alpha": 0.0,
+ "revalidation": [
+  {
+   "alpha": 0.0,
+   "fitness": 41.82288831365995,
+   "pass1_val": 52.5,
+   "chrf_val": 27.057220784149877,
+   "ser_val": 2.5
+  },
+  {
+   "alpha": 0.2,
+   "fitness": 40.27941592164659,
+   "pass1_val": 50.0,
+   "chrf_val": 28.198539804116464,
+   "ser_val": 5.0
+  },
+  {
+   "alpha": 0.3,
+   "fitness": 39.338312010644245,
+   "pass1_val": 47.5,
+   "chrf_val": 28.3457800266106,
+   "ser_val": 2.5
+  }
+ ],
+ "nval": 50,
+ "nfresh": 40
+}

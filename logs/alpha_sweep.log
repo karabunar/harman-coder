@@ -1,0 +1,26 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 62953.91it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.74it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.80it/s]
+/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'alpha': 0.0, 'fitness': 43.32364824486229, 'pass1_val': 54.0, 'chrf_val': 27.30912061215573, 'ser_val': 0.0}
+{'alpha': 0.1, 'fitness': 39.7287081399851, 'pass1_val': 46.0, 'chrf_val': 30.32177034996276, 'ser_val': 0.0}
+{'alpha': 0.2, 'fitness': 43.029332310279756, 'pass1_val': 52.0, 'chrf_val': 29.573330775699397, 'ser_val': 0.0}
+{'alpha': 0.3, 'fitness': 42.022586755552545, 'pass1_val': 50.0, 'chrf_val': 30.056466888881356, 'ser_val': 0.0}
+{'alpha': 0.4, 'fitness': 41.25026150738423, 'pass1_val': 48.0, 'chrf_val': 31.125653768460577, 'ser_val': 0.0}
+{'alpha': 0.5, 'fitness': 40.63517128240156, 'pass1_val': 46.0, 'chrf_val': 32.587928206003895, 'ser_val': 0.0}
+{'alpha': 0.6, 'fitness': 39.03531814455135, 'pass1_val': 44.0, 'chrf_val': 35.58829536137838, 'ser_val': 8.0}
+{'alpha': 0.7, 'fitness': 37.10137626605008, 'pass1_val': 40.0, 'chrf_val': 34.7534406651252, 'ser_val': 4.0}
+{'alpha': 0.8, 'fitness': 37.57544908326933, 'pass1_val': 42.0, 'chrf_val': 33.93862270817334, 'ser_val': 6.0}
+{'alpha': 0.9, 'fitness': 31.560932246554525, 'pass1_val': 36.0, 'chrf_val': 31.902330616386315, 'ser_val': 14.0}
+{'alpha': 1.0, 'fitness': 25.596245771164888, 'pass1_val': 34.0, 'chrf_val': 23.990614427912217, 'ser_val': 22.0}
+/media/baykar/disk27/LLM_ders/final2/tr_code_merging/.venv/lib/python3.13/site-packages/pyarrow/compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+{'alpha': 0.0, 'fitness': 41.82288831365995, 'pass1_val': 52.5, 'chrf_val': 27.057220784149877, 'ser_val': 2.5}
+{'alpha': 0.2, 'fitness': 40.27941592164659, 'pass1_val': 50.0, 'chrf_val': 28.198539804116464, 'ser_val': 5.0}
+{'alpha': 0.3, 'fitness': 39.338312010644245, 'pass1_val': 47.5, 'chrf_val': 28.3457800266106, 'ser_val': 2.5}
+U(alpha=0.0):humanevalplus:   0%|          | 0/164 [00:00<?, ?it/s]U(alpha=0.0):humanevalplus:  10%|▉         | 16/164 [00:19<02:59,  1.21s/it]U(alpha=0.0):humanevalplus:  20%|█▉        | 32/164 [00:30<01:59,  1.10it/s]U(alpha=0.0):humanevalplus:  29%|██▉       | 48/164 [00:36<01:18,  1.48it/s]U(alpha=0.0):humanevalplus:  39%|███▉      | 64/164 [00:59<01:36,  1.04it/s]U(alpha=0.0):humanevalplus:  49%|████▉     | 80/164 [01:09<01:11,  1.17it/s]U(alpha=0.0):humanevalplus:  59%|█████▊    | 96/164 [01:34<01:13,  1.08s/it]U(alpha=0.0):humanevalplus:  68%|██████▊   | 112/164 [01:45<00:49,  1.04it/s]U(alpha=0.0):humanevalplus:  78%|███████▊  | 128/164 [02:09<00:40,  1.14s/it]U(alpha=0.0):humanevalplus:  88%|████████▊ | 144/164 [02:25<00:21,  1.09s/it]U(alpha=0.0):humanevalplus:  98%|█████████▊| 160/164 [02:55<00:05,  1.33s/it]U(alpha=0.0):humanevalplus: 100%|██████████| 164/164 [03:13<00:00,  1.66s/it]U(alpha=0.0):humanevalplus: 100%|██████████| 164/164 [03:13<00:00,  1.18s/it]
+U 0.0 {'n': 164, 'pass_at_1': 42.68292682926829, 'syntax_error_pct': 4.2682926829268295, 'name_error_pct': 0.6097560975609756, 'assertion_failure_pct': 46.34146341463415, 'runtime_error_pct': 1.829268292682927, 'timeout_pct': 4.2682926829268295}
+     a  b  alpha  pass_a  pass_b   diff   ci_lo  ci_hi  a_only  b_only  mcnemar_p
+0  M2n  U    0.0  43.293  42.683  0.610  -4.878  6.098      11      10      1.000
+1   M2  U    0.0  35.976  42.683 -6.707 -12.805 -0.610       7      18      0.043
+2   B1  U    0.0  42.683  42.683  0.000   0.000  0.000       0       0      1.000
