@@ -25,7 +25,9 @@ Fitness: `F = 0.6·pass@1 + 0.4·chrF++ − 0.2·SER`, all in %, on a validation
 
 The proposal treats the parents as two independent fine-tunes of Qwen2.5-Coder-3B (theta0). The weights show that the Turkish parent B2 is instead an update of the code
 parent B1 (Coder-3B-Instruct). With delta = theta_TR - theta_code (`results/tensor_diagnostics*`):
-- in each of the 252 attention/MLP matrices the 128 largest singular values hold at least 99.76 % of the energy of delta (median 99.96 %);
+- in each of the 252 attention/MLP matrices the 128 largest singular values hold at least 99.76 % of the energy of delta (median 99.96 %), and the spectrum drops
+  at exactly this rank: the 128th singular value is a median 16 times the 129th (at least 5 times in 217 matrices), the 127th a median 1.04 times the 128th
+  (`results/delta_spectral_gap.csv`);
 - over all transformer layers delta is almost orthogonal to the code task vector tau_code = theta_code - theta0 (cos = -0.003), and
   ||tau_TR||^2 / (||tau_code||^2 + ||delta||^2) = 0.998, i.e. tau_TR = tau_code + delta;
 - the embeddings differ by a relative 2e-4 and the final norm not at all.
@@ -82,8 +84,8 @@ decoding artefact), but M2n is 12.2 pp below B1 (6/26 discordant tasks, McNemar 
 Main findings (single seed; read with the confidence intervals in `results/significance.csv`):
 - Both E-Merge models are significantly better than the Turkish parent B2 on code (McNemar p < 0.01).
 - M2n is 7.3 pp above M2 (14/2 discordant tasks, p = 0.004) and statistically indistinguishable from the code parent B1 (p = 1.00);
-  M2 is 6.7 pp below B1 (p = 0.043, not significant after a Bonferroni correction over the 10 pairwise tests). M2n applies less of delta than M2, but it also
-  uses a larger validation set and a re-validation step, so this comparison does not isolate which change produced the gain.
+  M2 is 6.7 pp below B1 (p = 0.043, not significant after a Bonferroni correction over the 10 pairwise tests). M2n applies less of delta than M2, and the
+  uniform controls above show that this alone accounts for the difference: alpha = 0.38 scores what M2n scores and alpha = 0.59 what M2 scores.
 - **H1** (uniform blends raise syntax/assertion errors) is not supported on the code side: M1 has a syntax error rate of 3.05 % (parents 4.27 and 3.05 %) and an
   assertion failure rate of 51.22 % (parents 45.73 and 61.59 %), i.e. it lies between the parents. M1 solves exactly the tasks that the uniform linear blend with
   alpha = 0.5 solves.
@@ -119,6 +121,11 @@ no multiple-comparison correction; no test set used, no model selected from it).
 ## Limitations
 - One seed per search; 15 + 15 validation tasks (proposal) are noisy - re-validation of the
   top-3 candidates of the 50 + 50 search showed that search-validation scores are inflated by selection (e.g. 48.4 -> 39.7 on fresh data).
+- The search fitness has a noise floor of several points. The MergeKit-built M2n scores 39.7 on the re-validation split where the same recipe merged in process
+  scores 44.3 (the logged value); the weights differ only by bf16 rounding (`evo_search.py rescore`, `check_inprocess.py`). With identical weights, generation batch
+  sizes 20 / 10 / 5 / 1 give 46.5 / 47.9 / 47.0 / 48.1 (M2n, search split) and 62.3 / 58.4 / 62.4 / 62.4 (M2) (`check_batchsize.py`). The values logged during the
+  searches (49.0 and 62.6) are not reproduced exactly; `generate` halves the batch on CUDA OOM, which was not logged at the time. The choice among the top
+  candidates is within this noise.
 - theta_TR is a third-party fine-tune (Wikipedia CPT + data-science SFT), published as full weights; it is a weak code model, so "Turkish specialist" is domain-skewed.
 - The parents are not independent (see Model lineage). delta carries no code training, so there is little reason to expect a merge to exceed B1 on code.
 - Single shared RTX A4000. HumanEvalPlus-TR differences < 3-4 pp are within noise (n = 164).
@@ -154,7 +161,7 @@ python scripts/evo_search.py rescore           # search fitness of the built M2 
 The CMA-ES search (`evo_search.py search` / `rerank`) needs the 6-block merge function, which is not part of this repository (`scripts/block_merge.py`
 is only its interface). M1 is built with `bash scripts/run_merges.sh slerp` and evaluated like the other models (`evaluate_code.py --models M1`).
 Note: zero9's `config.json`/tokenizer files were replaced by the Coder-Instruct ones (`use_cache=false` and a list-valued `extra_special_tokens` break/slow transformers 4.57); weights are untouched.
-Results explorer (per-task code and test outcome of the four models, and an interactive layer map; from cached files, no GPU) and its tests:
+Results explorer (per-task code and test outcome of B1, B2, M2 and M2n, and an interactive layer map; from cached files, no GPU) and its tests:
 ```bash
 python demo/app.py               # http://127.0.0.1:7860
 python -m pytest demo

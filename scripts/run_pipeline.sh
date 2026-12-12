@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full pipeline after the evolutionary search. Usage: bash scripts/run_pipeline.sh   (re-runnable; finished steps are skipped)
 #   1 CMA-ES 6-block search   2 build champion M2 (MergeKit) + verify   3 HumanEvalPlus-TR eval of all models   4 SCR-vs-w*
-# Not in this repository: the SLERP model M1 and its evaluation, the 6-block merge function (scripts/block_merge.py here is only its interface),
+# M1: bash scripts/run_merges.sh slerp, then evaluate_code.py --models M1. Not in this repository: the 6-block merge function (scripts/block_merge.py here is only its interface),
 # MLSUM-TR evaluation, GPU/throughput profiling, convergence and Pareto analysis.
 set -euo pipefail   # stop at the first failing step: the DONE marker below is only written after every step succeeded
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"; source env.sh; PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python; L=logs
