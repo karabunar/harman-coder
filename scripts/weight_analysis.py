@@ -17,7 +17,9 @@ delta    per-layer diagnostics of the single Turkish delta = theta_TR - theta_In
              top128_energy  share of ||delta||_F^2 in the 128 largest singular values (low-rank check; skipped with --no-svd)
          and block-level SDR against the Turkish share alpha_b = 1 - w_eff of each evolved recipe (exact permutation p). The correlation is
          not computed over the 36 layers, because the layers of one block share a single weight (n would be inflated).
-         -> results/tensor_diagnostics.csv, tensor_diagnostics_layers.csv, tensor_diagnostics_spearman.json, tensor_diagnostics_heatmap.png"""
+         -> results/tensor_diagnostics.csv, tensor_diagnostics_layers.csv, tensor_diagnostics_spearman.json, tensor_diagnostics_heatmap.png
+gap      rank check of the same delta: singular values 127, 128 and 129 of every projection. A rank-128 update shows a drop between the
+         128th and the 129th value and none between the 127th and the 128th.   -> results/delta_spectral_gap.csv"""
 import sys, os, json, argparse, itertools
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
@@ -263,6 +265,30 @@ def delta(a):
     print(json.dumps(corr, indent=1))
 
 
+def gap(a):
+    """Is the rank of delta exactly RANK? Singular values RANK-1, RANK and RANK+1 of delta = theta_TR - theta_Instruct for every projection."""
+    base, tr = Lazy(a.base), Lazy(a.tr)
+    rows = []
+    for l in range(N_LAYERS):
+        for group, mods in (("self_attn", ATTN), ("mlp", MLP)):
+            for m in mods:
+                k = f"model.layers.{l}.{group}.{m}.weight"
+                d = tr.get(k, a.device).float() - base.get(k, a.device).float()
+                try:
+                    s = torch.linalg.svdvals(d)
+                except torch.OutOfMemoryError:
+                    torch.cuda.empty_cache()
+                    s = torch.linalg.svdvals(d.cpu())
+                s = s.double().cpu()
+                rows.append(dict(layer=l, module=m, s128=s[RANK - 1].item(), s129=s[RANK].item(), gap=(s[RANK - 1] / s[RANK]).item(),
+                                 gap127=(s[RANK - 2] / s[RANK - 1]).item()))
+        print(f"layer {l} done", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(RESULTS / "delta_spectral_gap.csv", index=False)
+    print(f"{len(df)} matrices. s{RANK}/s{RANK + 1}: min {df.gap.min():.2f}, median {df.gap.median():.2f}, max {df.gap.max():.2f}; "
+          f">= 5 in {(df.gap >= 5).sum()}, >= 2 in {(df.gap >= 2).sum()}.  s{RANK - 1}/s{RANK}: median {df.gap127.median():.2f}, max {df.gap127.max():.2f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
@@ -276,6 +302,10 @@ def main():
     p.add_argument("--no-svd", action="store_true", help="skip the singular-value check (much faster on CPU)")
     p.add_argument("--recipes", nargs="*", help="evo_best*.json files to correlate with (default: all in results/)")
     p.set_defaults(run=delta)
+    p = sub.add_parser("gap")
+    p.add_argument("--base", default=CODE_ID); p.add_argument("--tr", default=str(TR_DIR))
+    p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.set_defaults(run=gap)
     a = ap.parse_args()
     a.run(a)
 

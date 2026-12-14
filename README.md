@@ -148,6 +148,7 @@ bash scripts/run_norm.sh         # M2n: norm-balanced search, re-validation, bui
 python scripts/evaluate_code.py --stats-only   # pass@1 bootstrap / McNemar (also run after every evaluation)
 python scripts/weight_analysis.py corr         # block-wise SCR vs w* (M2); `--tag n` for M2n
 python scripts/weight_analysis.py delta        # per-layer analysis of theta_TR - theta_Instruct
+python scripts/weight_analysis.py gap          # singular-value drop of delta at rank 128
 python scripts/block_contribution.py           # which blocks carry the Turkish adaptation (validation data)
 python scripts/alpha_sweep.py                  # single-coefficient baseline, selected with the M2n protocol
 python scripts/alpha_sweep.py --controls 0.38,0.5,0.59   # post-hoc: uniform blends at fixed alpha on HumanEvalPlus-TR, no selection
