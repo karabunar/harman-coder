@@ -1,0 +1,38 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "requirements": [
+    "torch==2.14.1",
+    "transformers==4.57.3",
+    "accelerate==1.6.0",
+    "safetensors==0.5.3",
+    "mergekit==0.1.4",
+    "cma==4.6.0",
+    "datasets==5.0.1",
+    "sacrebleu==2.6.0",
+    "numpy==2.3.5",
+    "pandas==2.3.3",
+    "scipy==1.16.3",
+    "matplotlib==3.11.2",
+    "huggingface_hub==0.36.2",
+    "tqdm==4.67.1",
+    "pytest==9.0.3"
+  ],
+  "installed": {
+    "accelerate": "1.6.0",
+    "cma": "4.6.0",
+    "datasets": "5.0.1",
+    "huggingface_hub": "0.36.2",
+    "matplotlib": "3.11.2",
+    "mergekit": "0.1.4",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pytest": "9.0.3",
+    "sacrebleu": "2.6.0",
+    "safetensors": "0.5.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "tqdm": "4.67.1",
+    "transformers": "4.57.3"
+  },
+  "keep_colab_torch": true
+}

@@ -1,0 +1,3 @@
+model_label,n_validation_per_dataset,effective_seed,initial_fitness,best_fitness,absolute_improvement,best_generation,best_candidate,exploratory
+M2,15,161090,57.71381341930374,62.61118475697194,4.897371337668197,10,7,False
+M2n,50,297898,41.885763375470766,48.9823067407555,7.096543365284731,9,2,True

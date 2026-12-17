@@ -1,0 +1,128 @@
+{
+  "config": {
+    "schema_version": 1,
+    "experiment": "pilot",
+    "dataset": "gullnihal/mlsum_tr",
+    "split": "test",
+    "sample_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "subset_sha256": "40d9b1b10727a7e0905b924b6fb6c960629cc6bd5aa34a0222813411a875c389",
+    "models": {
+      "B1": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "B2": "/content/harman-coder/merged_models/zero9_tr",
+      "M1": "/content/harman-coder/merged_models/slerp",
+      "M2": "/content/harman-coder/merged_models/evo",
+      "M2n": "/content/harman-coder/merged_models/evo_n"
+    },
+    "generation": {
+      "batch_size": 20,
+      "max_new_tokens": 80,
+      "stop_strings": [
+        "###"
+      ],
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "article_char_limit": 1500,
+      "one_shot": "Haber: Belediye, şehir merkezine yeni bir park yapılacağını açıkladı. Parkta çocuk oyun alanı ve yürüyüş yolu bulunacak.\nÖzet: Belediye şehir merkezine çocuk oyun alanlı yeni bir park yapacak.\n###\n",
+      "chat_template": false
+    },
+    "dtype": "torch.bfloat16",
+    "metric": {
+      "name": "chrF++",
+      "word_order": 2,
+      "scale": "0-100"
+    }
+  },
+  "runtime_sessions": [
+    {
+      "utc": "2026-12-15T18:56:22.808068+00:00",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.6.0",
+        "datasets": "5.0.1",
+        "sacrebleu": "2.6.0"
+      },
+      "cuda_version": "13.0",
+      "gpu": "NVIDIA L4",
+      "argv": [
+        "scripts/evaluate_language.py",
+        "--models",
+        "B1,B2,M1,M2,M2n",
+        "--n",
+        "20",
+        "--start",
+        "0",
+        "--batch-size",
+        "20",
+        "--max-new-tokens",
+        "80",
+        "--output-dir",
+        "/content/drive/MyDrive/Harman-Coder-results/l4_01/language",
+        "--experiment",
+        "pilot"
+      ]
+    },
+    {
+      "utc": "2026-12-15T19:03:57.674999+00:00",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.6.0",
+        "datasets": "5.0.1",
+        "sacrebleu": "2.6.0"
+      },
+      "cuda_version": "13.0",
+      "gpu": "NVIDIA L4",
+      "argv": [
+        "scripts/evaluate_language.py",
+        "--models",
+        "B1,B2,M1,M2,M2n",
+        "--n",
+        "20",
+        "--start",
+        "0",
+        "--batch-size",
+        "20",
+        "--max-new-tokens",
+        "80",
+        "--output-dir",
+        "/content/drive/MyDrive/Harman-Coder-results/l4_01/language",
+        "--experiment",
+        "pilot",
+        "--resume"
+      ]
+    }
+  ]
+}

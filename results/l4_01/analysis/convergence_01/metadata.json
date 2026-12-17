@@ -1,0 +1,23 @@
+{
+  "analysis": "convergence",
+  "source_results": "results",
+  "source_logs": "logs",
+  "interpretation": "Offline convergence (primary), empirical 2D Pareto (primary), and supplementary analyses.\n\nM2n and its comparisons are exploratory. Different search validation protocols\nmust not be ranked by absolute fitness. Recorded RTX A4000 generation durations\nexclude preparation, generation 0, reranking and final MergeKit construction.\nBootstrap intervals including zero establish neither equivalence nor no loss.\nInputs are read-only; each command requires a new analysis output directory.\n",
+  "requested_seed_M2": 0,
+  "effective_seeds": {
+    "M2": {
+      "effective_seed": 161090,
+      "search_log": "results/evo_log.csv",
+      "sigma0": 0.25,
+      "popsize": 8,
+      "generations": 10
+    },
+    "M2n": {
+      "effective_seed": 297898,
+      "search_log": "results/evo_log_n.csv",
+      "sigma0": 0.25,
+      "popsize": 8,
+      "generations": 10
+    }
+  }
+}

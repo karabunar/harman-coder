@@ -1,0 +1,5 @@
+
+# Preserve recorded L4 experiment artifacts
+results/l4_01/** -text
+results/l4_01/**/*.csv whitespace=cr-at-eol
+results/l4_01/**/*.log -diff

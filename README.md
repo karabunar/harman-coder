@@ -189,3 +189,209 @@ Large artifacts (`merged_models/`, `.hf_cache/`, `.venv/`) are not part of the r
 The code in this repository is under the MIT licence (`LICENSE`); data and models keep their own licences.
 `benchmarks/humanevalplus_tr.jsonl` is a cached copy of `DogukanUrker/HumanEvalPlus-TR` (Apache-2.0). B1 (Qwen2.5-Coder-3B-Instruct) is under the
 Qwen RESEARCH LICENSE (non-commercial), which also applies to the merged models built from it; zero9's model card states Apache-2.0.
+
+## Terminal reproduction and recorded L4 experiments
+
+This section extends the original code-benchmark documentation above. The
+six-block implementation, linguistic evaluation, profiling and scientific
+analysis are now implemented. Earlier statements describing these as absent
+refer to the original repository state. The original results, coefficients,
+fitness definition and code significance analyses are unchanged.
+
+The reviewed recorded run is [results/l4_01](results/l4_01/README.md). Its original
+CSV/JSON/YAML/PNG files are preserved, including historical Colab paths in
+metadata. These paths must not be used as runtime defaults. New experiments
+use `results/runs/` (ignored by Git); do not write into `results/l4_01/`.
+
+### Environment and offline CPU validation
+
+Use a Python environment with the dependencies in `requirements.txt`. Install
+dependencies explicitly, after selecting a CUDA-compatible PyTorch build:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+source env.sh
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
+  PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:capture -p no:cacheprovider tests -q
+bash -n scripts/run_language_pipeline.sh
+```
+
+Installation is a manual step; neither validation nor the pipeline installs or
+upgrades packages. The recorded environment is in
+[environment.json](results/l4_01/environment.json): Python 3.13.18,
+PyTorch **2.14.1+cu130**, CUDA 13.0, transformers 4.57.3, mergekit 0.1.4,
+sacrebleu 2.6.0. The notebook preserved the installed CUDA-compatible PyTorch;
+the requirement pin lacks the `+cu130` build suffix. Check the installed build
+instead of assuming that a CPU wheel or a different CUDA build is equivalent.
+Full equivalent experiments require CUDA and native BF16 support, not an L4
+name check. Analysis-only reproduction needs CPU, NumPy and matplotlib; it
+does not need PyTorch, models, dataset access, MergeKit or Google Drive.
+
+### Portable checkpoint preparation and verification
+
+Preparation is cache-only by default. An explicit `--download` permits model
+downloads during a future experiment. Valid checkpoints are reused. Incomplete
+checkpoints cause an error unless `--repair-incomplete` is given; originals are
+then quarantined only after their replacement has validated. B2 config/tokenizer
+files are copied from B1 with originals retained under `_orig/`; B2 weights are
+never edited. M2/M2n use the published checkpoints named in the original notebook.
+
+```bash
+python scripts/prepare_language_models.py --download
+# Cache-only invocation (after preparation):
+python scripts/prepare_language_models.py
+# Real GPU verification; run explicitly, not during offline unit testing:
+python scripts/verify_block_merge.py --output results/runs/verification_01.json
+```
+
+The successful notebook repair is built in: HF identifiers are resolved to
+cached local paths and substituted into copies at
+`merged_models/local_merge_recipes/`. Only parent paths change; all coefficients,
+filters, methods and BF16 recipe dtypes are preserved. Original `configs/*.yml`
+files are never rewritten. No runtime monkey-patching is necessary:
+
+```bash
+python scripts/profile_efficiency.py merge --models M1,M2,M2n \
+  --recipe-dir merged_models/local_merge_recipes \
+  --output-dir results/runs/merge_example_01
+```
+
+Omitting `--recipe-dir` preserves the original profiling CLI behavior. Never use
+the archived Colab recipe copies as portable runtime recipes; regenerate local
+copies for the current cache paths.
+
+### Complete terminal experiment pipeline
+
+```bash
+# Models/datasets must already be cached; no downloads are enabled by default.
+bash scripts/run_language_pipeline.sh --output-dir results/runs/experiment_01
+# Alternatively, explicitly authorize preparation/data downloads for a new run:
+bash scripts/run_language_pipeline.sh --output-dir results/runs/experiment_02 --allow-downloads
+```
+
+The runner prepares models, runs CPU tests, performs real M2/M2n LayerMerger
+verification, evaluates a five-model 20-article pilot and 250-article final test,
+profiles generation and construction three times each, then runs convergence,
+comparison/Pareto, paired linguistic bootstrap (1000 resamples, seed 0) and
+efficiency analysis. It never reruns CMA-ES or the existing code benchmark.
+Pilot results are a technical check, not a basis for selecting settings.
+
+Language evaluation uses test indices 0–19 / 0–249, batch 20, 80 new tokens,
+the existing one-shot completion prompt, greedy decoding and `###` stopping.
+Profiling uses validation indices 0–19, batch 1 and 80 new tokens. Rotated orders
+match the executed notebook exactly:
+
+| Repeat | Generation | Construction |
+|---|---|---|
+| 1 | B1, B2, M1, M2, M2n | M1, M2, M2n |
+| 2 | B2, M1, M2, M2n, B1 | M2, M2n, M1 |
+| 3 | M1, M2, M2n, B1, B2 | M2n, M1, M2 |
+
+Profiling temporary checkpoints are written on the repository's local filesystem,
+then completed measurement records are copied to the configurable output tree.
+Use the same local storage conditions when comparing construction latency.
+`pipeline_state.json` records hashes of completed stage outputs and code. Repeat
+the same command to reuse matching stages and resume language batch checkpoints.
+Changed completed outputs, different settings/code or incomplete non-language
+stages fail explicitly: preserve them for inspection and choose a new output
+directory. Preparation also offers `--repair-incomplete` for checkpoint repair.
+
+### Analysis-only reproduction, including CSV-only figures
+
+```bash
+bash scripts/run_language_pipeline.sh --analysis-only \
+  --input-dir results/l4_01 --output-dir results/runs/l4_redraw_01
+# The equivalent direct CPU command:
+python scripts/analyze_language.py figures --recorded-dir results/l4_01 \
+  --output-dir results/runs/l4_redraw_direct_01
+# Recalculate hardware summaries from recorded profiling CSVs/metadata:
+python scripts/analyze_language.py efficiency \
+  --generation-dirs results/l4_01/profiling/l4_generation_{01,02,03} \
+  --merge-dirs results/l4_01/profiling/l4_merge_{01,02,03} \
+  --output-dir results/runs/l4_efficiency_recalculated_01
+python scripts/analyze_language.py convergence --output-dir results/runs/convergence_recalculated_01
+```
+
+Analysis-only dispatch returns before model preparation or any CUDA check. It
+forbids `--allow-downloads`, redraws all eight figures from saved numeric CSVs
+and preserves saved bootstrap intervals. It does **not** recompute bootstrap or
+verify omitted article alignment. Reference/output JSONL files are withheld
+pending redistribution review; see the [recorded-run licensing note](results/l4_01/README.md).
+To recompute corpus scores/paired bootstrap, supply the original JSONL files,
+unchanged metadata and CSV in a private directory, then explicitly run:
+
+```bash
+python scripts/analyze_language.py compare --code-results results/code_results.csv \
+  --language-dir /path/to/private/l4_01/language/final \
+  --bootstrap --resamples 1000 --seed 0 --output-dir results/runs/private_comparison_01
+```
+
+### Recorded L4 observations
+
+The recorded GPU is NVIDIA L4, using BF16. Real-weight verification compared
+434 tensors/model, streaming reference tensors and checking omitted tied aliases.
+Maximum relative errors were **0.0043475181 (M2)** and **0.0058073099 (M2n)**,
+both below the fixed **0.01** tolerance. Mean relative errors were 0.0024957073
+and 0.0026941347. Full precision values are preserved in the verification JSON.
+
+| Model | Code pass@1 (%) | Corpus chrF++ | Mean prediction words | Pareto |
+|---|---:|---:|---:|---|
+| B1 | 43.29 | 27.6453 | 17.780 | no |
+| B2 | 28.05 | 20.4033 | 29.332 | no |
+| M1 | 39.63 | 28.4793 | 18.916 | no |
+| M2 | 36.59 | 30.0597 | 20.752 | yes |
+| M2n (exploratory) | 43.90 | 28.7812 | 18.564 | yes |
+
+These are the recorded 164-task code benchmark and 250-article MLSUM-TR test
+scores; empty prediction rates are zero and mean reference length is 25.224
+words. The empirical frontier among these five points is M2 and M2n; this does
+not establish a population frontier or uniform superiority.
+
+Paired percentile 95% bootstrap intervals (1000 resamples, seed 0), in chrF++ points:
+These are pointwise intervals without a multiple-comparison correction.
+
+| Comparison | Difference | 95% CI |
+|---|---:|---|
+| M2 − M1 | +1.5804 | [0.5653, 2.5707] |
+| M2 − B2 | +9.6565 | [7.6640, 11.8962] |
+| M2n − M1 (exploratory) | +0.3019 | [−0.7626, 1.2927] |
+| M2n − B2 (exploratory) | +8.3780 | [6.4356, 10.3837] |
+
+The M2–M1 interval is positive on this dataset/metric; chrF++ remains sensitive
+to summary length. The M2n–M1 interval including zero establishes neither
+equivalence nor absence of degradation. No new code significance tests are added.
+
+All models used **6265.973248 MB peak allocated** and **6297.747456 MB peak
+reserved** memory (decimal MB); across the three recorded repetitions these
+memory SDs are zero. Generation throughput and final construction are mean ±
+sample SD across three runs:
+
+| Model | Tokens/sec | Final construction (s) |
+|---|---:|---:|
+| B1 | 16.1003 ± 0.0298 | not applicable |
+| B2 | 18.1596 ± 0.1434 | not applicable |
+| M1 | 17.1749 ± 0.2250 | 90.6204 ± 3.2047 |
+| M2 | 17.1779 ± 0.0946 | 41.4102 ± 1.5075 |
+| M2n | 16.9994 ± 0.1121 | 40.1575 ± 0.6633 |
+
+Timing excludes model loading, tokenization, warm-up and file writing for
+generation, but includes prefill and decoding. Counts include generated EOS/stop
+IDs. Construction measures the complete offline MergeKit invocation, including
+reading cached parents and writing the checkpoint. It **excludes CMA-ES search**.
+Historical RTX A4000 recorded generation-time sums are 1639 s (M2) and 5286 s
+(M2n), excluding preparation, generation 0, reranking and final construction;
+they are not full optimization times and must not be added to L4 construction
+times as if measured on one platform. These data do not show faster end-to-end
+evolutionary optimization.
+
+M2n remains a post-hoc exploratory extension. Each search used a single effective
+seed (161090 / 297898), and their validation protocols differ (15+15 versus
+50+50 plus 40+40 reranking). Three profiling repetitions quantify hardware
+measurement variability, not search-seed variability. Package/hardware changes,
+BF16 rounding, shared GPU load, caches and storage conditions limit exact replay.
+The recorded B1 snapshot revision is `488639f1ff808d1d3d0ba301aef8c11461451ec5`.
+Published M2/M2n repository identifiers were recorded without immutable revision
+pins; reuse known cached checkpoints when possible. A later upstream download
+cannot be assumed to recover byte-identical weights from those identifiers alone.

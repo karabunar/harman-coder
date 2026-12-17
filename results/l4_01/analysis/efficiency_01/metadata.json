@@ -1,0 +1,121 @@
+{
+  "analysis": "supplementary hardware efficiency",
+  "generation_sources": [
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_generation_01",
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_generation_02",
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_generation_03"
+  ],
+  "merge_sources": [
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_merge_01",
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_merge_02",
+    "/content/drive/MyDrive/Harman-Coder-results/l4_01/profiling/l4_merge_03"
+  ],
+  "generation_settings": {
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.3",
+      "accelerate": "1.6.0",
+      "datasets": "5.0.1",
+      "sacrebleu": "2.6.0",
+      "mergekit": "0.1.4",
+      "huggingface_hub": "0.36.2",
+      "PyYAML": "6.0.4"
+    },
+    "device": 0,
+    "scope": "CUDA generation and final MergeKit construction profiling (not CMA-ES cost).\n\nGeneration time covers model.generate plus its completion synchronization, with\nprefill included and tokenization/loading/warm-up excluded. Count all new token\nIDs, including generated EOS/stop-marker IDs. Batch size is fixed at one.\nMemory is peak CUDA allocated/reserved BYTES on device 0 after warm-up, including\nresident weights, inputs, KV cache and generation temporaries; not total VRAM.\nCSV also reports decimal MB: bytes / 1_000_000 (not MiB).\nMerge time covers the offline subprocess reading, merging and writing weights.\nUse a new output directory for each experiment. No automatic OOM retries.\n",
+    "environment": {
+      "HF_HOME": "/content/harman-coder/.hf_cache",
+      "HF_HUB_CACHE": "/content/harman-coder/.hf_cache/hub",
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+    },
+    "dtype": "torch.bfloat16",
+    "dataset": "gullnihal/mlsum_tr",
+    "split": "validation",
+    "sample_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "prompts_sha256": "d020305bc0b8ffd4d6d5a5bfdf9033d1e305a77ae1737e23006df367cbc7d622",
+    "generation": {
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "stop_strings": [
+        "###"
+      ],
+      "num_beams": 1,
+      "num_return_sequences": 1,
+      "warmup_samples": 1,
+      "max_new_tokens": 80,
+      "batch_size": 1,
+      "article_char_limit": 1500,
+      "one_shot": "Haber: Belediye, şehir merkezine yeni bir park yapılacağını açıkladı. Parkta çocuk oyun alanı ve yürüyüş yolu bulunacak.\nÖzet: Belediye şehir merkezine çocuk oyun alanlı yeni bir park yapacak.\n###\n"
+    }
+  },
+  "merge_settings": {
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.3",
+      "accelerate": "1.6.0",
+      "datasets": "5.0.1",
+      "sacrebleu": "2.6.0",
+      "mergekit": "0.1.4",
+      "huggingface_hub": "0.36.2",
+      "PyYAML": "6.0.4"
+    },
+    "device": 0,
+    "scope": "CUDA generation and final MergeKit construction profiling (not CMA-ES cost).\n\nGeneration time covers model.generate plus its completion synchronization, with\nprefill included and tokenization/loading/warm-up excluded. Count all new token\nIDs, including generated EOS/stop-marker IDs. Batch size is fixed at one.\nMemory is peak CUDA allocated/reserved BYTES on device 0 after warm-up, including\nresident weights, inputs, KV cache and generation temporaries; not total VRAM.\nCSV also reports decimal MB: bytes / 1_000_000 (not MiB).\nMerge time covers the offline subprocess reading, merging and writing weights.\nUse a new output directory for each experiment. No automatic OOM retries.\n",
+    "environment": {
+      "HF_HOME": "/content/harman-coder/.hf_cache",
+      "HF_HUB_CACHE": "/content/harman-coder/.hf_cache/hub",
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+    },
+    "flags": [
+      "--cuda",
+      "--copy-tokenizer",
+      "--lazy-unpickle",
+      "--random-seed",
+      "0"
+    ],
+    "offline": {
+      "HF_HOME": "/content/harman-coder/.hf_cache",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false",
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+      "HF_HUB_DISABLE_XET": "1"
+    }
+  },
+  "standard_deviation": "sample SD (ddof=1); unavailable for one run",
+  "independence": "distinct directories and runtime timestamps; actual independent execution is assumed",
+  "construction": "final MergeKit invocation only; excludes CMA-ES search"
+}

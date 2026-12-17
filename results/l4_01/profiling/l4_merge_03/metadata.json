@@ -1,0 +1,131 @@
+{
+  "settings": {
+    "command": "merge",
+    "models": [
+      "M2n",
+      "M1",
+      "M2"
+    ],
+    "output_dir": "/content/harman-coder/harman-profile-kq9f4qef/run"
+  },
+  "runtime": {
+    "utc": "2026-12-15T19:29:34.089719+00:00",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.3",
+      "accelerate": "1.6.0",
+      "datasets": "5.0.1",
+      "sacrebleu": "2.6.0",
+      "mergekit": "0.1.4",
+      "huggingface_hub": "0.36.2",
+      "PyYAML": "6.0.4"
+    },
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA L4",
+    "argv": [
+      "-c",
+      "merge",
+      "--models",
+      "M2n,M1,M2",
+      "--output-dir",
+      "/content/harman-coder/harman-profile-kq9f4qef/run"
+    ]
+  },
+  "status": "completed",
+  "scope": "CUDA generation and final MergeKit construction profiling (not CMA-ES cost).\n\nGeneration time covers model.generate plus its completion synchronization, with\nprefill included and tokenization/loading/warm-up excluded. Count all new token\nIDs, including generated EOS/stop-marker IDs. Batch size is fixed at one.\nMemory is peak CUDA allocated/reserved BYTES on device 0 after warm-up, including\nresident weights, inputs, KV cache and generation temporaries; not total VRAM.\nCSV also reports decimal MB: bytes / 1_000_000 (not MiB).\nMerge time covers the offline subprocess reading, merging and writing weights.\nUse a new output directory for each experiment. No automatic OOM retries.\n",
+  "memory_unit": "bytes",
+  "device": 0,
+  "memory_mb_unit": "decimal MB",
+  "bytes_per_mb": 1000000,
+  "environment": {
+    "HF_HOME": "/content/harman-coder/.hf_cache",
+    "HF_HUB_CACHE": "/content/harman-coder/.hf_cache/hub",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  },
+  "model_identifiers": {
+    "M2n": "/content/harman-coder/merged_models/evo_n",
+    "M1": "/content/harman-coder/merged_models/slerp",
+    "M2": "/content/harman-coder/merged_models/evo"
+  },
+  "recipes": {
+    "M2n": {
+      "method": "linear",
+      "recipe": "/content/harman-coder/configs_colab_local/evo_n.yml",
+      "recipe_sha256": "36d1a3b4294578bc647a3dfc1f3a63f85fefedadfabefeebf3f747899771d2b8",
+      "parents": {
+        "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5": "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5",
+        "/content/harman-coder/merged_models/zero9_tr": "/content/harman-coder/merged_models/zero9_tr"
+      },
+      "dtype": "bfloat16",
+      "command": [
+        "/usr/local/bin/mergekit-yaml",
+        "/content/harman-coder/configs_colab_local/evo_n.yml",
+        "/content/harman-coder/harman-profile-kq9f4qef/run/M2n_merge_g1ezsqlv/checkpoint",
+        "--cuda",
+        "--copy-tokenizer",
+        "--lazy-unpickle",
+        "--random-seed",
+        "0"
+      ]
+    },
+    "M1": {
+      "method": "slerp",
+      "recipe": "/content/harman-coder/configs_colab_local/slerp.yml",
+      "recipe_sha256": "102aefb792c12377771c9a969c97ca507672728cf145ee41661edebc64bca5c5",
+      "parents": {
+        "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5": "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5",
+        "/content/harman-coder/merged_models/zero9_tr": "/content/harman-coder/merged_models/zero9_tr"
+      },
+      "dtype": "bfloat16",
+      "command": [
+        "/usr/local/bin/mergekit-yaml",
+        "/content/harman-coder/configs_colab_local/slerp.yml",
+        "/content/harman-coder/harman-profile-kq9f4qef/run/M1_merge_f843c8j9/checkpoint",
+        "--cuda",
+        "--copy-tokenizer",
+        "--lazy-unpickle",
+        "--random-seed",
+        "0"
+      ]
+    },
+    "M2": {
+      "method": "linear",
+      "recipe": "/content/harman-coder/configs_colab_local/evo.yml",
+      "recipe_sha256": "3ce4772cfb992d2325aa33b24f5bcc0ecfc6e9619c8570976cca071ad8b74063",
+      "parents": {
+        "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5": "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5",
+        "/content/harman-coder/merged_models/zero9_tr": "/content/harman-coder/merged_models/zero9_tr"
+      },
+      "dtype": "bfloat16",
+      "command": [
+        "/usr/local/bin/mergekit-yaml",
+        "/content/harman-coder/configs_colab_local/evo.yml",
+        "/content/harman-coder/harman-profile-kq9f4qef/run/M2_merge_txxp8qrz/checkpoint",
+        "--cuda",
+        "--copy-tokenizer",
+        "--lazy-unpickle",
+        "--random-seed",
+        "0"
+      ]
+    }
+  },
+  "merge_flags": [
+    "--cuda",
+    "--copy-tokenizer",
+    "--lazy-unpickle",
+    "--random-seed",
+    "0"
+  ],
+  "cwd": "/content/harman-coder",
+  "offline_environment": {
+    "HF_HOME": "/content/harman-coder/.hf_cache",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "HF_HUB_DISABLE_XET": "1"
+  }
+}

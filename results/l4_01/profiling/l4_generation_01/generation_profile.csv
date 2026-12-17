@@ -1,0 +1,6 @@
+model_label,model_identifier,n_samples,batch_size,dtype,generated_tokens,generation_seconds,tokens_per_second,peak_allocated_bytes,peak_reserved_bytes,peak_allocated_mb,peak_reserved_mb,gpu_name
+B1,Qwen/Qwen2.5-Coder-3B-Instruct,20,1,torch.bfloat16,928,57.76014466599918,16.066441754365485,6265973248,6297747456,6265.973248,6297.747456,NVIDIA L4
+B2,/content/harman-coder/merged_models/zero9_tr,20,1,torch.bfloat16,1461,81.17513718999999,17.998121722669307,6265973248,6297747456,6265.973248,6297.747456,NVIDIA L4
+M1,/content/harman-coder/merged_models/slerp,20,1,torch.bfloat16,1156,68.11417822100157,16.971503293327142,6265973248,6297747456,6265.973248,6297.747456,NVIDIA L4
+M2,/content/harman-coder/merged_models/evo,20,1,torch.bfloat16,1182,69.1983613450002,17.08132934112324,6265973248,6297747456,6265.973248,6297.747456,NVIDIA L4
+M2n,/content/harman-coder/merged_models/evo_n,20,1,torch.bfloat16,1125,66.63068255799953,16.884113396568154,6265973248,6297747456,6265.973248,6297.747456,NVIDIA L4

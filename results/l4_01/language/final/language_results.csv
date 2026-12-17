@@ -1,0 +1,6 @@
+model_label,model_identifier,n_articles,chrfpp,mean_prediction_word_count,mean_reference_word_count,empty_prediction_rate
+B1,Qwen/Qwen2.5-Coder-3B-Instruct,250,27.645318001579287,17.78,25.224,0.0
+B2,/content/harman-coder/merged_models/zero9_tr,250,20.403252482876315,29.332,25.224,0.0
+M1,/content/harman-coder/merged_models/slerp,250,28.479343753849086,18.916,25.224,0.0
+M2,/content/harman-coder/merged_models/evo,250,30.059709890859725,20.752,25.224,0.0
+M2n,/content/harman-coder/merged_models/evo_n,250,28.78120965463795,18.564,25.224,0.0
