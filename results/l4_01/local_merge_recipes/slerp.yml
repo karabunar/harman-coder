@@ -1,0 +1,8 @@
+merge_method: slerp
+base_model: /content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5
+models:
+- model: /content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5
+- model: /content/harman-coder/merged_models/zero9_tr
+parameters:
+  t: 0.5
+dtype: bfloat16

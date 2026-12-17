@@ -50,6 +50,8 @@ def parse_args(argv=None):
             sub.add_argument('--start', type=int, default=0)
             sub.add_argument('--batch-size', type=int, choices=[1], default=1)
             sub.add_argument('--max-new-tokens', type=int, default=80)
+        else:
+            sub.add_argument('--recipe-dir', type=Path, help='directory of local recipe copies; defaults to original configs')
     args = parser.parse_args(argv)
     allowed = MODELS if args.command == 'generation' else MERGE_RECIPES
     args.models = [label.strip() for label in args.models.split(',')]
@@ -109,6 +111,8 @@ def prepare_output(args, gen):
     directory.mkdir(parents=True, exist_ok=False)
     settings = vars(args).copy()
     settings['output_dir'] = str(directory)
+    if settings.get('recipe_dir') is not None:
+        settings['recipe_dir'] = str(settings['recipe_dir'].resolve())
     info = dict(settings=settings, runtime=runtime_info(gen), status='started',
                 scope=__doc__, memory_unit='bytes', device=0,
                 memory_mb_unit='decimal MB', bytes_per_mb=1_000_000,
@@ -220,11 +224,11 @@ def profile_generation(args):
     return rows
 
 
-def merge_plan(label):
+def merge_plan(label, recipe_dir=None):
     """Read an existing recipe and require all cached parents before timing."""
     import yaml
     method, relative = MERGE_RECIPES[label]
-    recipe = PROJECT_ROOT / relative
+    recipe = (Path(recipe_dir).resolve() / Path(relative).name) if recipe_dir is not None else PROJECT_ROOT / relative
     data = yaml.safe_load(recipe.read_text(encoding='utf-8'))
     if data['merge_method'] != method:
         raise ValueError(f'Unexpected merge method in {recipe}')
@@ -246,7 +250,7 @@ def profile_merge(args):
     executable = str(local) if os.access(local, os.X_OK) else shutil.which('mergekit-yaml')
     if not executable:
         raise FileNotFoundError('mergekit-yaml executable not found')
-    plans = {label: merge_plan(label) for label in args.models}
+    plans = {label: merge_plan(label, getattr(args, 'recipe_dir', None)) for label in args.models}
     directory, info = prepare_output(args, SimpleNamespace(torch=torch))
     environment = os.environ.copy()
     environment.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_DATASETS_OFFLINE='1',

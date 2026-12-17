@@ -6,5 +6,7 @@ __pycache__/
 results/*.pkl
 .pytest_cache/
 hf_release/
+# New terminal experiments are separate from reviewed recorded runs.
+results/runs/
 outcmaes/
 *_Proposal_*.pdf

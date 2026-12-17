@@ -1,0 +1,122 @@
+{
+  "settings": {
+    "command": "generation",
+    "models": [
+      "M1",
+      "M2",
+      "M2n",
+      "B1",
+      "B2"
+    ],
+    "output_dir": "/content/harman-coder/harman-profile-d67_bw9o/run",
+    "n": 20,
+    "start": 0,
+    "batch_size": 1,
+    "max_new_tokens": 80
+  },
+  "runtime": {
+    "utc": "2026-12-15T19:17:16.222028+00:00",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.3",
+      "accelerate": "1.6.0",
+      "datasets": "5.0.1",
+      "sacrebleu": "2.6.0",
+      "mergekit": "0.1.4",
+      "huggingface_hub": "0.36.2",
+      "PyYAML": "6.0.4"
+    },
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA L4",
+    "argv": [
+      "scripts/profile_efficiency.py",
+      "generation",
+      "--models",
+      "M1,M2,M2n,B1,B2",
+      "--output-dir",
+      "/content/harman-coder/harman-profile-d67_bw9o/run",
+      "--n",
+      "20",
+      "--start",
+      "0",
+      "--batch-size",
+      "1",
+      "--max-new-tokens",
+      "80"
+    ]
+  },
+  "status": "completed",
+  "scope": "CUDA generation and final MergeKit construction profiling (not CMA-ES cost).\n\nGeneration time covers model.generate plus its completion synchronization, with\nprefill included and tokenization/loading/warm-up excluded. Count all new token\nIDs, including generated EOS/stop-marker IDs. Batch size is fixed at one.\nMemory is peak CUDA allocated/reserved BYTES on device 0 after warm-up, including\nresident weights, inputs, KV cache and generation temporaries; not total VRAM.\nCSV also reports decimal MB: bytes / 1_000_000 (not MiB).\nMerge time covers the offline subprocess reading, merging and writing weights.\nUse a new output directory for each experiment. No automatic OOM retries.\n",
+  "memory_unit": "bytes",
+  "device": 0,
+  "memory_mb_unit": "decimal MB",
+  "bytes_per_mb": 1000000,
+  "environment": {
+    "HF_HOME": "/content/harman-coder/.hf_cache",
+    "HF_HUB_CACHE": "/content/harman-coder/.hf_cache/hub",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  },
+  "model_identifiers": {
+    "M1": "/content/harman-coder/merged_models/slerp",
+    "M2": "/content/harman-coder/merged_models/evo",
+    "M2n": "/content/harman-coder/merged_models/evo_n",
+    "B1": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "B2": "/content/harman-coder/merged_models/zero9_tr"
+  },
+  "dataset": "gullnihal/mlsum_tr",
+  "split": "validation",
+  "sample_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "prompts_sha256": "d020305bc0b8ffd4d6d5a5bfdf9033d1e305a77ae1737e23006df367cbc7d622",
+  "dtype": "torch.bfloat16",
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "repetition_penalty": 1.0,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "stop_strings": [
+      "###"
+    ],
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "warmup_samples": 1,
+    "max_new_tokens": 80,
+    "batch_size": 1,
+    "article_char_limit": 1500,
+    "one_shot": "Haber: Belediye, şehir merkezine yeni bir park yapılacağını açıkladı. Parkta çocuk oyun alanı ve yürüyüş yolu bulunacak.\nÖzet: Belediye şehir merkezine çocuk oyun alanlı yeni bir park yapacak.\n###\n"
+  },
+  "resolved_checkpoints": {
+    "M1": "/content/harman-coder/merged_models/slerp",
+    "M2": "/content/harman-coder/merged_models/evo",
+    "M2n": "/content/harman-coder/merged_models/evo_n",
+    "B1": "/content/harman-coder/.hf_cache/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5",
+    "B2": "/content/harman-coder/merged_models/zero9_tr"
+  }
+}

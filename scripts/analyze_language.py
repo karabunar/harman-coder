@@ -236,15 +236,7 @@ def convergence(args):
     for label, (stats, _, durations) in data.items():
         write_csv(output / f'{label}_convergence.csv', stats)
         write_csv(output / f'{label}_generation_times.csv', [dict(generation=g, recorded_seconds=s) for g, s in sorted(durations.items())])
-        fig, ax = plt.subplots(figsize=(7, 4.5))
-        for field, title, style in [('generation_best', 'Generation best', '-o'),
-                                     ('generation_mean', 'Generation mean', '--'), ('best_so_far', 'Best so far (includes gen 0)', '-')]:
-            ax.plot([r['generation'] for r in stats], [r[field] for r in stats], style,
-                    color=COLORS[label], alpha=.5 if field == 'generation_mean' else 1, label=title)
-        ax.set(xlabel='Generation (0 = uniform reference)', ylabel='Validation fitness F (percentage-point scale)',
-               title=f"{NAMES[label]}: {15 if label == 'M2' else 50}+{15 if label == 'M2' else 50} validation")
-        ax.legend(fontsize=8)
-        save_plot(fig, output / f'{label}_convergence.png')
+        plot_convergence(label, stats, output)
     write_csv(output / 'convergence_summary.csv', summaries)
     write_csv(output / 'search_cost.csv', costs)
     write_csv(output / 'M2n_reranking.csv', reranking)
@@ -345,7 +337,7 @@ def compare(args):
     """Write held-out comparison/Pareto plots and optional supplementary bootstrap CIs."""
     rows, articles, config = final_comparison(args.code_results, args.language_dir)
     bootstrap = linguistic_bootstrap(rows, articles, args.resamples, args.seed) if args.bootstrap else None
-    plt = pyplot()
+    pyplot()
     output = new_output(args.output_dir, dict(analysis='empirical 2D Pareto; supplementary linguistic bootstrap',
                         code_source=str(args.code_results), language_source=str(args.language_dir), language_config=config,
                         code_mode='completion (source CSV has no decoding provenance metadata)',
@@ -353,6 +345,28 @@ def compare(args):
                                        interval='paired percentile 95%', units='chrF++ points'),
                         units=dict(pass_at_1='%', ser='%', chrfpp='0-100', empty_prediction_rate='0-1'), interpretation=__doc__))
     write_csv(output / 'model_comparison.csv', rows)
+    plot_comparison(rows, output)
+    if bootstrap:
+        write_csv(output / 'language_bootstrap_scores.csv', bootstrap[0])
+        write_csv(output / 'language_bootstrap_differences.csv', bootstrap[1])
+
+
+def plot_convergence(label, stats, output):
+    plt = pyplot()
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for field, title, style in [('generation_best', 'Generation best', '-o'),
+                                ('generation_mean', 'Generation mean', '--'), ('best_so_far', 'Best so far (includes gen 0)', '-')]:
+        ax.plot([r['generation'] for r in stats], [r[field] for r in stats], style,
+                color=COLORS[label], alpha=.5 if field == 'generation_mean' else 1, label=title)
+    n = 15 if label == 'M2' else 50
+    ax.set(xlabel='Generation (0 = uniform reference)', ylabel='Validation fitness F (percentage-point scale)',
+           title=f'{NAMES[label]}: {n}+{n} validation')
+    ax.legend(fontsize=8)
+    save_plot(fig, output / f'{label}_convergence.png')
+
+
+def plot_comparison(rows, output):
+    plt = pyplot()
     fig, ax = plt.subplots(figsize=(9, 5))
     occupied = {}
     for row in rows:
@@ -370,9 +384,6 @@ def compare(args):
     ax.legend(fontsize=8, loc='upper left', bbox_to_anchor=(1.01, 1))
     save_plot(fig, output / 'pareto.png')
     bar_plot(rows, 'chrfpp', 'MLSUM-TR corpus chrF++ (0–100)', 'Final test summaries (250 aligned articles)', output / 'language_comparison.png')
-    if bootstrap:
-        write_csv(output / 'language_bootstrap_scores.csv', bootstrap[0])
-        write_csv(output / 'language_bootstrap_differences.csv', bootstrap[1])
 
 
 def profile_run(directory, command):
@@ -514,19 +525,95 @@ def efficiency(args):
                         independence='distinct directories and runtime timestamps; actual independent execution is assumed',
                         construction='final MergeKit invocation only; excludes CMA-ES search'))
     write_csv(output / 'efficiency_summary.csv', rows)
+    plot_efficiency(rows, gen_config['gpu'], output)
+
+
+def plot_efficiency(rows, gpu, output):
     for field, ylabel, title, subset in [
         ('peak_allocated_mb', 'Peak allocated memory (decimal MB)', 'GPU memory including resident weights', rows),
         ('peak_reserved_mb', 'Peak reserved memory (decimal MB)', 'Supplementary allocator memory', rows),
         ('tokens_per_second', 'Newly generated tokens / second', 'Generation throughput', rows),
         ('merging_seconds', 'Final checkpoint construction (seconds)', 'MergeKit construction; excludes CMA-ES', [r for r in rows if r['construction_applicable']])]:
-        bar_plot(subset, field + '_mean', ylabel, f"{title}: {gen_config['gpu']}", output / f'{field}.png', field + '_sd')
+        bar_plot(subset, field + '_mean', ylabel, f'{title}: {gpu}', output / f'{field}.png', field + '_sd')
+
+
+def figures(args):
+    """Redraw saved CSV results only: no article access, metric resampling, models or CUDA.
+
+The input CSVs are precomputed evidence. This does not revalidate the omitted
+article alignment or recompute corpus/bootstrap statistics.
+"""
+    import hashlib
+    import shutil
+    source = args.recorded_dir / 'analysis'
+    convergence_dir = source / 'convergence_01'
+    comparison_dir = source / 'comparison_bootstrap_01'
+    efficiency_dir = source / 'efficiency_01'
+    stats = {}
+    for label in ('M2', 'M2n'):
+        rows = read_csv(convergence_dir / f'{label}_convergence.csv', ['generation', 'n_candidates', 'generation_best', 'generation_mean', 'best_so_far'])
+        for row in rows:
+            for key in row:
+                row[key] = number(row[key], key)
+        if [r['generation'] for r in rows] != list(range(11)) or [r['n_candidates'] for r in rows] != [1] + [8] * 10:
+            raise ValueError('Incomplete saved convergence statistics')
+        stats[label] = rows
+    comparison = indexed_models(read_csv(comparison_dir / 'model_comparison.csv', ['model_label', 'he_n', 'n_articles', 'pass_at_1', 'chrfpp', 'pareto_optimal']), 'model_label')
+    comparison = [comparison[label] for label in LABELS]
+    for row in comparison:
+        if integer(row['he_n'], 'tasks') != 164 or integer(row['n_articles'], 'articles') != 250:
+            raise ValueError('Saved comparison must contain final 164/250 results')
+        for field in ('pass_at_1', 'chrfpp', 'ser'):
+            row[field] = number(row[field], field, 0, 100)
+        if row['pareto_optimal'] not in ('True', 'False'):
+            raise ValueError('Invalid saved Pareto flag')
+    if [r['pareto_optimal'] == 'True' for r in comparison] != pareto_flags(comparison):
+        raise ValueError('Saved Pareto flags disagree with objectives')
+    for row in comparison:
+        row['pareto_optimal'] = row['pareto_optimal'] == 'True'
+    efficiency_meta = read_json(efficiency_dir / 'metadata.json')
+    hardware = indexed_models(read_csv(efficiency_dir / 'efficiency_summary.csv', ['model_label', 'construction_applicable']), 'model_label')
+    hardware = [hardware[label] for label in LABELS]
+    for row in hardware:
+        if row['construction_applicable'] not in ('True', 'False'):
+            raise ValueError('Invalid saved construction applicability')
+        row['construction_applicable'] = row['construction_applicable'] == 'True'
+        if row['construction_applicable'] != (row['model_label'] in MERGE_RECIPES):
+            raise ValueError('Parents must have no construction latency')
+        for field in ('peak_allocated_mb', 'peak_reserved_mb', 'tokens_per_second', 'merging_seconds'):
+            for suffix in ('mean', 'sd'):
+                key = field + '_' + suffix
+                row[key] = number(row[key], key, 0) if row[key] else None
+            if field != 'merging_seconds' and row[field + '_mean'] is None:
+                raise ValueError('Missing hardware mean')
+        if not row['construction_applicable'] and row['merging_seconds_mean'] is not None:
+            raise ValueError('Parent construction latency must be unavailable')
+        if row['construction_applicable'] and row['merging_seconds_mean'] is None:
+            raise ValueError('Missing final construction latency')
+    pyplot()
+    files = [p for directory in (convergence_dir, comparison_dir, efficiency_dir) for p in directory.glob('*.csv')]
+    hashes = {str(p.relative_to(args.recorded_dir)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    source_metadata = {str(p.relative_to(args.recorded_dir)): hashlib.sha256(p.read_bytes()).hexdigest()
+                       for p in source.glob('*/metadata.json')}
+    output = new_output(args.output_dir, dict(mode='saved CSV figure redraw', source=str(args.recorded_dir),
+                        source_csv_sha256=hashes, source_metadata_sha256=source_metadata, raw_jsonl_required=False,
+                        limitation='Does not recompute corpus chrF++ or bootstrap; does not verify article alignment.'))
+    for directory in (convergence_dir, comparison_dir, efficiency_dir):
+        target = output / directory.name
+        target.mkdir()
+        for file in directory.glob('*.csv'):
+            shutil.copyfile(file, target / file.name)
+    for label in ('M2', 'M2n'):
+        plot_convergence(label, stats[label], output / convergence_dir.name)
+    plot_comparison(comparison, output / comparison_dir.name)
+    plot_efficiency(hardware, efficiency_meta['generation_settings']['gpu'], output / efficiency_dir.name)
 
 
 def parse_args(argv=None):
     """Expose three independent analyses with explicit input directories and safe outputs."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('convergence', 'compare', 'efficiency'):
+    for name in ('convergence', 'compare', 'efficiency', 'figures'):
         sub = commands.add_parser(name)
         sub.add_argument('--output-dir', type=Path, default=RESULTS / 'analysis' / name)
         if name == 'convergence':
@@ -538,9 +625,11 @@ def parse_args(argv=None):
             sub.add_argument('--bootstrap', action='store_true')
             sub.add_argument('--resamples', type=int, default=1000)
             sub.add_argument('--seed', type=int, default=0)
-        else:
+        elif name == 'efficiency':
             sub.add_argument('--generation-dirs', type=Path, nargs='+', required=True)
             sub.add_argument('--merge-dirs', type=Path, nargs='+', required=True)
+        else:
+            sub.add_argument('--recorded-dir', type=Path, required=True, help='recorded run containing analysis CSVs; no JSONL needed')
     args = parser.parse_args(argv)
     if args.command == 'compare' and (args.resamples < 2 or args.seed < 0):
         parser.error('resamples must be >= 2 and seed nonnegative')
@@ -551,7 +640,7 @@ def main(argv=None):
     """Run local analysis only; surface invalid/missing future inputs without substitutes."""
     args = parse_args(argv)
     try:
-        {'convergence': convergence, 'compare': compare, 'efficiency': efficiency}[args.command](args)
+        {'convergence': convergence, 'compare': compare, 'efficiency': efficiency, 'figures': figures}[args.command](args)
     except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
         print(f'Analysis failed: {error}', file=sys.stderr)
         raise SystemExit(1)

@@ -1,0 +1,3 @@
+model_label,metric,generations,n_generations,recorded_seconds,hardware,excludes
+M2,recorded CMA-ES generation time,1-10,10,1639.0,RTX A4000 (historical),preparation;generation 0;reranking;final construction
+M2n,recorded CMA-ES generation time,1-10,10,5286.0,RTX A4000 (historical),preparation;generation 0;reranking;final construction

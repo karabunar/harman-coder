@@ -1,0 +1,16 @@
+[
+  {
+    "model_label": "M2",
+    "n_tensors": 434,
+    "max_rel_err": 0.004347518086433411,
+    "mean_rel_err": 0.0024957073048325947,
+    "tolerance": 0.01
+  },
+  {
+    "model_label": "M2n",
+    "n_tensors": 434,
+    "max_rel_err": 0.005807309877127409,
+    "mean_rel_err": 0.0026941347090969473,
+    "tolerance": 0.01
+  }
+]

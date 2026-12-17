@@ -1,0 +1,4 @@
+model_label,merge_method,recipe_path,merging_seconds
+M2n,linear,/content/harman-coder/configs_colab_local/evo_n.yml,40.56239996600016
+M1,slerp,/content/harman-coder/configs_colab_local/slerp.yml,89.55879368299975
+M2,linear,/content/harman-coder/configs_colab_local/evo.yml,41.229689660000076
