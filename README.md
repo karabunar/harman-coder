@@ -103,6 +103,31 @@ Main findings (single seed; read with the confidence intervals in `results/signi
 - **H3** (common base => compatible weight space): B2 descends from B1 itself, so compatibility holds largely by construction. That both E-Merge models regain code ability
   relative to B2 is what moving from B2 back towards B1 would be expected to do; these parents do not test H3 independently.
 
+## External reference: a Turkish-first 9B model
+Not a merge and not part of the hypotheses: one run of Bilge-9B-base (`BILGEM-AI/Bilge-9B-base`, trained from scratch, about three times the parameters of the
+models above) on the same two held-out benchmarks, with the same prompts, greedy decoding, stop strings, token limits and scoring code. It has its own vocabulary
+and no base in common with the parents, so it cannot enter a merge. In bf16 it does not fit a 16 GB GPU; the recorded run uses a 5-bit quantised copy
+(GGUF Q5_K_M) served by llama.cpp, so the numbers describe that quantised model under a different runtime.
+
+| Model | Code pass@1 (%) | Corpus chrF++ | Mean prediction words |
+|---|---:|---:|---:|
+| Bilge-9B-base, Q5_K_M (external) | 28.05 | 32.69 [30.29, 35.15] | 22.34 |
+| M2n (exploratory) | 43.90 | 28.78 | 18.56 |
+| M2 | 36.59 | 30.06 | 20.75 |
+| M1 | 39.63 | 28.48 | 18.92 |
+
+- Code: 46 of 164 tasks, the same count as B2 on different tasks (19 / 19 discordant). Below M2n by 15.9 pp (95 % CI [7.9, 23.8], McNemar p < 0.001), M1 by 11.6
+  ([4.3, 18.9], p = 0.003), M2 by 8.5 ([1.2, 16.5], p = 0.038) and B1 by 15.2 ([7.9, 22.6], p < 0.001); not corrected for multiple comparisons
+  (`results/external/bilge9b_Q5_K_M_code_significance.csv`).
+- Turkish: the highest chrF++ of all models. The interval is a bootstrap over the 250 articles and is not paired with the other models; its summaries are the closest
+  to the reference length (25.2 words), and chrF++ on short summaries follows length. 10 of the 250 test articles are repeated in the dataset (240 distinct).
+- 18 of 164 code completions and 37 of 250 summaries reached the token limit (384 / 80 tokens of the model's own tokenizer).
+
+```bash
+python scripts/external_reference.py                                                    # rescore the recorded generations (CPU)
+python scripts/external_reference.py --gguf <model.gguf> --llama-server <llama-server>   # new run (GPU)
+```
+
 ## Which layers carry the Turkish adaptation? (validation data, descriptive)
 
 delta is added to B1 in one 6-layer block at a time (`scripts/block_contribution.py`; 90 MBPP-TR tasks and 90 MLSUM-TR validation articles, paired bootstrap 95 % CI,
@@ -182,6 +207,7 @@ Large artifacts (`merged_models/`, `.hf_cache/`, `.venv/`) are not part of the r
 - `scripts/weight_analysis.py` `compat` (basin compatibility; `--tr-only` skips the pairs that need Qwen2.5-3B), `scr` and `corr` (sign-conflict analysis: `results/scr_analysis.csv`, `scr_heatmap.png`,
   `scr_vs_evo.json/png` for M2, `scr_vs_evo_n.json/png` for M2n), `delta` (per-layer analysis of theta_TR - theta_Instruct: relative magnitude, sign disruption rate, cosine, top-128
   singular-value energy, block-level Spearman against the evolved recipes: `results/tensor_diagnostics*`).
+- `scripts/external_reference.py` external reference point through llama.cpp (`results/external/`: code generations, per-task status, tests, summary).
 - `demo/` results explorer (`app.py`), interactive layer map (`layer_map.py`) and their tests.
 - `results/` CSV/JSON/PNG outputs, `results/generations/` raw model outputs and per-task status, `configs/` MergeKit recipes, `logs/` run logs (the local project path is replaced by `<repo>`), `benchmarks/` cached HumanEvalPlus-TR.
 
@@ -189,6 +215,8 @@ Large artifacts (`merged_models/`, `.hf_cache/`, `.venv/`) are not part of the r
 The code in this repository is under the MIT licence (`LICENSE`); data and models keep their own licences.
 `benchmarks/humanevalplus_tr.jsonl` is a cached copy of `DogukanUrker/HumanEvalPlus-TR` (Apache-2.0). B1 (Qwen2.5-Coder-3B-Instruct) is under the
 Qwen RESEARCH LICENSE (non-commercial), which also applies to the merged models built from it; zero9's model card states Apache-2.0.
+`results/external/` holds outputs of Bilge-9B-base, which is distributed under its own licence and naming policy (see its model card); no weights are included,
+and the outputs are not statements of its publisher.
 
 ## Terminal reproduction and recorded L4 experiments
 

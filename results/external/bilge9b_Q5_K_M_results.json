@@ -1,0 +1,20 @@
+{
+ "model": "bilge9b_Q5_K_M",
+ "runtime": "llama.cpp llama-server, greedy (temperature 0, top_k 1, repeat_penalty 1.0), context 4096, one slot",
+ "he_n": 164,
+ "he_pass_at_1": 28.048780487804876,
+ "he_syntax_error_pct": 7.317073170731708,
+ "he_name_error_pct": 1.829268292682927,
+ "he_assertion_failure_pct": 52.4390243902439,
+ "he_runtime_error_pct": 8.536585365853659,
+ "he_timeout_pct": 1.829268292682927,
+ "n_articles": 250,
+ "chrfpp": 32.68518847762791,
+ "chrfpp_ci_lo": 30.288593472112378,
+ "chrfpp_ci_hi": 35.15091484742686,
+ "mean_prediction_word_count": 22.34,
+ "mean_reference_word_count": 25.224,
+ "empty_prediction_rate": 0.0,
+ "he_hit_token_limit": 18,
+ "ml_hit_token_limit": 37
+}

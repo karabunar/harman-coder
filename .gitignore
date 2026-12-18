@@ -10,3 +10,6 @@ hf_release/
 results/runs/
 outcmaes/
 *_Proposal_*.pdf
+# External reference: article-derived text and the server log (local paths) stay local.
+results/external/*_mlsum_test.json
+results/external/*_server.log

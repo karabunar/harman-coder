@@ -1,0 +1,165 @@
+task_id,status,detail
+HumanEval/0,passed,
+HumanEval/1,assertion_failure,AssertionError
+HumanEval/2,passed,
+HumanEval/3,assertion_failure,AssertionError
+HumanEval/4,passed,
+HumanEval/5,runtime_error,"TypeError: can only concatenate list (not ""int"") to list"
+HumanEval/6,assertion_failure,AssertionError
+HumanEval/7,passed,
+HumanEval/8,passed,
+HumanEval/9,assertion_failure,AssertionError: plus mismatch
+HumanEval/10,assertion_failure,AssertionError
+HumanEval/11,passed,
+HumanEval/12,passed,
+HumanEval/13,assertion_failure,AssertionError
+HumanEval/14,passed,
+HumanEval/15,assertion_failure,AssertionError
+HumanEval/16,passed,
+HumanEval/17,syntax_error,"SyntaxError: unterminated string literal (detected at line 16) (<unknown>, line 16)"
+HumanEval/18,assertion_failure,AssertionError
+HumanEval/19,assertion_failure,AssertionError
+HumanEval/20,passed,
+HumanEval/21,passed,
+HumanEval/22,assertion_failure,AssertionError: plus mismatch
+HumanEval/23,passed,
+HumanEval/24,assertion_failure,AssertionError
+HumanEval/25,runtime_error,RecursionError: maximum recursion depth exceeded
+HumanEval/26,assertion_failure,AssertionError
+HumanEval/27,passed,
+HumanEval/28,passed,
+HumanEval/29,passed,
+HumanEval/30,passed,
+HumanEval/31,passed,
+HumanEval/32,syntax_error,"SyntaxError: invalid syntax (<unknown>, line 61)"
+HumanEval/33,runtime_error,IndexError: list index out of range
+HumanEval/34,passed,
+HumanEval/35,passed,
+HumanEval/36,assertion_failure,AssertionError
+HumanEval/37,runtime_error,TypeError: 'int' object is not iterable
+HumanEval/38,assertion_failure,AssertionError
+HumanEval/39,assertion_failure,AssertionError
+HumanEval/40,passed,
+HumanEval/41,assertion_failure,AssertionError
+HumanEval/42,passed,
+HumanEval/43,passed,
+HumanEval/44,syntax_error,"SyntaxError: '(' was never closed (<unknown>, line 65)"
+HumanEval/45,passed,
+HumanEval/46,syntax_error,"IndentationError: expected an indented block after 'elif' statement on line 72 (<unknown>, line 78)"
+HumanEval/47,passed,
+HumanEval/48,passed,
+HumanEval/49,syntax_error,"IndentationError: expected an indented block after 'if' statement on line 72 (<unknown>, line 78)"
+HumanEval/50,passed,
+HumanEval/51,passed,
+HumanEval/52,passed,
+HumanEval/53,passed,
+HumanEval/54,assertion_failure,AssertionError
+HumanEval/55,timeout,timeout
+HumanEval/56,passed,
+HumanEval/57,runtime_error,IndexError: list index out of range
+HumanEval/58,passed,
+HumanEval/59,assertion_failure,AssertionError
+HumanEval/60,passed,
+HumanEval/61,passed,
+HumanEval/62,assertion_failure,AssertionError
+HumanEval/63,timeout,timeout
+HumanEval/64,assertion_failure,AssertionError: Test 2
+HumanEval/65,runtime_error,IndexError: string index out of range
+HumanEval/66,passed,
+HumanEval/67,runtime_error,ValueError: invalid literal for int() with base 10: ' 6 oranges'
+HumanEval/68,name_error,NameError: name 'nodes' is not defined
+HumanEval/69,assertion_failure,AssertionError
+HumanEval/70,assertion_failure,AssertionError
+HumanEval/71,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/72,assertion_failure,AssertionError
+HumanEval/73,assertion_failure,AssertionError
+HumanEval/74,assertion_failure,AssertionError
+HumanEval/75,assertion_failure,AssertionError
+HumanEval/76,syntax_error,"SyntaxError: invalid syntax (<unknown>, line 42)"
+HumanEval/77,assertion_failure,AssertionError: Third test error: None
+HumanEval/78,assertion_failure,AssertionError: First test error: 0
+HumanEval/79,runtime_error,TypeError: unsupported operand type(s) for +: 'int' and 'str'
+HumanEval/80,assertion_failure,AssertionError: aabb
+HumanEval/81,runtime_error,TypeError: 'float' object is not subscriptable
+HumanEval/82,assertion_failure,AssertionError
+HumanEval/83,assertion_failure,AssertionError
+HumanEval/84,passed,
+HumanEval/85,assertion_failure,AssertionError
+HumanEval/86,passed,
+HumanEval/87,assertion_failure,AssertionError
+HumanEval/88,runtime_error,IndexError: list index out of range
+HumanEval/89,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/90,assertion_failure,AssertionError
+HumanEval/91,assertion_failure,AssertionError: Test 2
+HumanEval/92,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/93,runtime_error,"TypeError: can only concatenate str (not ""int"") to str"
+HumanEval/94,name_error,NameError: name 'rakamlari_topla' is not defined
+HumanEval/95,assertion_failure,AssertionError: Second test error: True
+HumanEval/96,syntax_error,"IndentationError: expected an indented block after 'elif' statement on line 53 (<unknown>, line 57)"
+HumanEval/97,assertion_failure,AssertionError: plus mismatch
+HumanEval/98,assertion_failure,AssertionError
+HumanEval/99,assertion_failure,AssertionError: Test 2
+HumanEval/100,timeout,timeout
+HumanEval/101,assertion_failure,AssertionError
+HumanEval/102,assertion_failure,AssertionError
+HumanEval/103,assertion_failure,AssertionError
+HumanEval/104,assertion_failure,AssertionError
+HumanEval/105,assertion_failure,AssertionError: Error
+HumanEval/106,assertion_failure,AssertionError
+HumanEval/107,passed,
+HumanEval/108,assertion_failure,AssertionError
+HumanEval/109,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/110,syntax_error,"SyntaxError: expected ':' (<unknown>, line 40)"
+HumanEval/111,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/112,passed,
+HumanEval/113,assertion_failure,AssertionError: Test 1
+HumanEval/114,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/115,passed,
+HumanEval/116,passed,
+HumanEval/117,assertion_failure,AssertionError: First test error: ['lamb']
+HumanEval/118,assertion_failure,AssertionError
+HumanEval/119,assertion_failure,AssertionError
+HumanEval/120,syntax_error,"SyntaxError: '(' was never closed (<unknown>, line 74)"
+HumanEval/121,passed,
+HumanEval/122,assertion_failure,AssertionError: plus mismatch
+HumanEval/123,runtime_error,TypeError: unsupported operand type(s) for %: 'list' and 'int'
+HumanEval/124,assertion_failure,AssertionError
+HumanEval/125,syntax_error,"SyntaxError: '[' was never closed (<unknown>, line 46)"
+HumanEval/126,assertion_failure,AssertionError: This prints if this assert fails 5 (good for debugging!)
+HumanEval/127,assertion_failure,AssertionError: plus mismatch
+HumanEval/128,assertion_failure,AssertionError
+HumanEval/129,syntax_error,"SyntaxError: '(' was never closed (<unknown>, line 45)"
+HumanEval/130,syntax_error,"SyntaxError: '[' was never closed (<unknown>, line 43)"
+HumanEval/131,assertion_failure,AssertionError
+HumanEval/132,runtime_error,KeyError: ']'
+HumanEval/133,assertion_failure,AssertionError: This prints if this assert fails 1 (good for debugging!)
+HumanEval/134,assertion_failure,AssertionError
+HumanEval/135,assertion_failure,AssertionError
+HumanEval/136,assertion_failure,AssertionError
+HumanEval/137,runtime_error,TypeError: '>' not supported between instances of 'int' and 'str'
+HumanEval/138,assertion_failure,AssertionError
+HumanEval/139,assertion_failure,AssertionError: Test 4
+HumanEval/140,assertion_failure,AssertionError: This prints if this assert fails 4 (good for debugging!)
+HumanEval/141,assertion_failure,AssertionError
+HumanEval/142,passed,
+HumanEval/143,passed,
+HumanEval/144,assertion_failure,AssertionError: test1
+HumanEval/145,name_error,NameError: name 'sir' is not defined. Did you mean: 'dir'?
+HumanEval/146,assertion_failure,AssertionError
+HumanEval/147,assertion_failure,AssertionError
+HumanEval/148,assertion_failure,AssertionError: First test error: 0
+HumanEval/149,passed,
+HumanEval/150,assertion_failure,AssertionError
+HumanEval/151,assertion_failure,AssertionError: This prints if this assert fails 5 (also good for debugging!)
+HumanEval/152,passed,
+HumanEval/153,assertion_failure,AssertionError
+HumanEval/154,assertion_failure,AssertionError: test #3
+HumanEval/155,assertion_failure,AssertionError
+HumanEval/156,assertion_failure,AssertionError
+HumanEval/157,passed,
+HumanEval/158,assertion_failure,AssertionError: t2
+HumanEval/159,assertion_failure,AssertionError: Error
+HumanEval/160,assertion_failure,AssertionError
+HumanEval/161,assertion_failure,AssertionError
+HumanEval/162,assertion_failure,AssertionError
+HumanEval/163,assertion_failure,AssertionError: Test 1
